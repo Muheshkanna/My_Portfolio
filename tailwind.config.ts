@@ -14,8 +14,9 @@ export default {
     },
     extend: {
       fontFamily: {
-        display: ["'Geist Mono'", "monospace"],
-        body: ["'Inter'", "sans-serif"],
+        display: ["var(--font-display)", "Georgia", "serif"],
+        body: ["'DM Sans'", "system-ui", "sans-serif"],
+        mono: ["'JetBrains Mono'", "ui-monospace", "monospace"],
       },
       colors: {
         border: "hsl(var(--border))",

@@ -1,155 +1,64 @@
-@import url('https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;700&family=Inter:wght@300;400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
-  :root {
-    --background: 0 0% 100%;
-    --foreground: 210 20% 4%;
-
-    --card: 0 0% 100%;
-    --card-foreground: 210 20% 4%;
-
-    --popover: 0 0% 100%;
-    --popover-foreground: 210 20% 4%;
-
-    --primary: 0 0% 0%;
-    --primary-foreground: 0 0% 100%;
-
-    --secondary: 210 10% 90%;
-    --secondary-foreground: 210 20% 4%;
-
-    --muted: 210 10% 95%;
-    --muted-foreground: 210 10% 40%;
-
-    --accent: 217 91% 60%;
-    --accent-foreground: 0 0% 100%;
-
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 210 10% 90%;
-    --input: 210 10% 90%;
-    --ring: 0 0% 0%;
-
-    --radius: 0.75rem;
-
-    --sidebar-background: 0 0% 100%;
-    --sidebar-foreground: 210 20% 4%;
-    --sidebar-primary: 0 0% 0%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 210 10% 90%;
-    --sidebar-accent-foreground: 210 20% 4%;
-    --sidebar-border: 210 10% 90%;
-    --sidebar-ring: 0 0% 0%;
-
-    /* Custom tokens */
-    --glow-primary: 0 0% 0%;
-    --glow-accent: 217 91% 60%;
-    --surface-elevated: 210 10% 96%;
+  /* AI/ML view: dark research lab */
+  [data-theme="ml"] {
+    --font-display: 'Newsreader', Georgia, serif;
+    --background: 228 40% 7%; --foreground: 220 25% 93%;
+    --card: 228 30% 11%; --card-foreground: 220 25% 93%;
+    --popover: 228 30% 11%; --popover-foreground: 220 25% 93%;
+    --primary: 255 90% 78%; --primary-foreground: 228 40% 8%;
+    --secondary: 228 25% 15%; --secondary-foreground: 220 25% 93%;
+    --muted: 228 25% 15%; --muted-foreground: 225 15% 69%;
+    --accent: 43 96% 58%; --accent-foreground: 228 40% 8%;
+    --destructive: 0 70% 60%; --destructive-foreground: 0 0% 100%;
+    --border: 228 22% 20%; --input: 228 22% 20%; --ring: 255 90% 78%;
+    --radius: 0.5rem;
   }
-
-  .dark {
-    --background: 210 20% 4%;
-    --foreground: 0 0% 98%;
-
-    --card: 210 20% 7%;
-    --card-foreground: 0 0% 98%;
-
-    --popover: 210 20% 7%;
-    --popover-foreground: 0 0% 98%;
-
-    --primary: 142 70% 45%;
-    --primary-foreground: 210 20% 4%;
-
-    --secondary: 210 20% 12%;
-    --secondary-foreground: 0 0% 90%;
-
-    --muted: 210 15% 15%;
-    --muted-foreground: 210 10% 55%;
-
-    --accent: 217 91% 60%;
-    --accent-foreground: 0 0% 98%;
-
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 210 20% 12%;
-    --input: 210 20% 15%;
-    --ring: 142 70% 45%;
-
-    --radius: 0.75rem;
-
-    --sidebar-background: 210 20% 6%;
-    --sidebar-foreground: 0 0% 90%;
-    --sidebar-primary: 142 70% 45%;
-    --sidebar-primary-foreground: 210 20% 4%;
-    --sidebar-accent: 210 20% 10%;
-    --sidebar-accent-foreground: 0 0% 90%;
-    --sidebar-border: 210 20% 12%;
-    --sidebar-ring: 142 70% 45%;
-
-    /* Custom tokens */
-    --glow-primary: 142 70% 45%;
-    --glow-accent: 217 91% 60%;
-    --surface-elevated: 210 20% 9%;
+  /* Full-stack view: light, bold product-builder */
+  [data-theme="sde"] {
+    --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+    --background: 210 40% 97%; --foreground: 240 25% 8%;
+    --card: 0 0% 100%; --card-foreground: 240 25% 8%;
+    --popover: 0 0% 100%; --popover-foreground: 240 25% 8%;
+    --primary: 14 100% 62%; --primary-foreground: 240 25% 8%;
+    --secondary: 210 30% 92%; --secondary-foreground: 240 25% 8%;
+    --muted: 210 30% 92%; --muted-foreground: 240 8% 33%;
+    --accent: 48 100% 62%; --accent-foreground: 240 25% 8%;
+    --destructive: 0 72% 45%; --destructive-foreground: 0 0% 100%;
+    --border: 240 12% 78%; --input: 240 12% 78%; --ring: 240 25% 8%;
+    --radius: 0.25rem;
   }
-}
-
-@layer base {
-  * {
-    @apply border-border;
+  * { @apply border-border; }
+  html { scroll-behavior: smooth; }
+  body { @apply bg-background text-foreground font-body antialiased; transition: background-color .4s, color .4s; }
+  [data-theme="ml"] body {
+    background-image: radial-gradient(hsl(var(--border)) 1px, transparent 1px);
+    background-size: 28px 28px;
   }
-
-  body {
-    @apply bg-background text-foreground font-body antialiased;
-  }
+  :focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 3px; border-radius: 4px; }
 }
 
 @layer utilities {
-  .font-display {
-    font-family: 'Geist Mono', monospace;
-  }
-
-  .font-body {
-    font-family: 'Inter', sans-serif;
-  }
-
-  .tactical-grid {
-    background-image:
-      linear-gradient(to right, hsl(var(--primary) / 0.04) 1px, transparent 1px),
-      linear-gradient(to bottom, hsl(var(--primary) / 0.04) 1px, transparent 1px);
-    background-size: 40px 40px;
-  }
-
-  .card-tactical {
+  .swap { animation: swap 0.35s ease-out; }
+  .win {
+    border: 2px solid hsl(var(--foreground));
     background: hsl(var(--card));
-    border-radius: 24px;
-    box-shadow: 0 0 0 1px hsl(0 0% 100% / 0.05), 0 10px 30px -10px hsl(0 0% 0% / 0.5);
-    transition: all 200ms cubic-bezier(0.2, 0, 0, 1);
+    box-shadow: 5px 5px 0 hsl(var(--foreground));
+    transition: transform .15s, box-shadow .15s;
   }
+  .win:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 hsl(var(--foreground)); }
+  .stack .layer { transition: transform .3s; }
+  .stack:hover .layer { transform: translateY(calc(var(--i) * 12px)); }
+}
 
-  .card-tactical:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 0 0 1px hsl(var(--primary) / 0.3), 0 20px 40px -10px hsl(0 0% 0% / 0.6);
-  }
+@keyframes swap { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
-  .section-label {
-    @apply font-display text-sm uppercase tracking-[0.2em] text-muted-foreground;
-  }
-
-  .glow-text {
-    text-shadow: 0 0 40px hsl(var(--primary) / 0.3);
-  }
-
-  .glow-border {
-    box-shadow: 0 0 20px -5px hsl(var(--primary) / 0.2);
-  }
-
-  .tactical-line {
-    background: linear-gradient(90deg, hsl(var(--primary) / 0), hsl(var(--primary) / 0.3), hsl(var(--primary) / 0));
-    height: 1px;
-  }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .swap, .stack .layer, .win { animation: none; transition: none; }
 }

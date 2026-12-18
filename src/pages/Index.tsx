@@ -48,8 +48,8 @@ const StackVisual = () => (
   <div className="stack relative mx-auto h-72 w-full max-w-sm" aria-hidden>
     {[
       ["Frontend", "React, Nuxt, TypeScript", "bg-accent"],
-      ["API", "FastAPI, Node, REST", "bg-primary"],
-      ["Data", "PostgreSQL, MongoDB", "bg-card"],
+      ["API", "FastAPI, Node", "bg-primary"],
+      ["Data", "PostgreSQL, SQL", "bg-card"],
     ].map(([n, s, bg], i) => (
       <div key={n} className={`layer win absolute left-0 right-0 p-5 ${bg}`} style={{ top: i * 78, ["--i" as string]: i, zIndex: 3 - i }}>
         <p className="font-display text-xl font-bold">{n}</p>

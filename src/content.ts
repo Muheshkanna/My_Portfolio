@@ -9,8 +9,8 @@ export const profile = {
   github: "https://github.com/Muheshkanna",
   facts: [
     ["Education", "B.E. Computer Science, 2027, CGPA 8.0/10"],
-    ["Availability", "Immediately, full-time. College-approved."],
-    ["Location", "Open to remote, Chennai, Bangalore and Madurai. Works across IST, UK and US timezones."],
+    ["Availability", "Immediately, Full-time"],
+    ["Location", "Open to Remote, Chennai, Bangalore. Works across IST, UK and US timezones."],
   ] as [string, string][],
 };
 
@@ -37,14 +37,14 @@ export const roles: Record<Role, {
     label: "Software developer",
     title: "Software developer, full-stack",
     summary:
-      "I design, build and ship full-stack applications with React, Nuxt/Vue, TypeScript, Node.js and FastAPI, backed by REST APIs and PostgreSQL or MongoDB. I work architecture first, from data models and services to dashboards and live deployments, and bring applied machine learning to product features.",
+      "I design, build and ship full-stack applications with React, Nuxt/Vue, TypeScript, Node.js and FastAPI, backed by REST APIs and PostgreSQL or SQL. I work architecture first, from data models and services to dashboards and live deployments, and bring applied machine learning to product features.",
     resume: "/Muhesh_Kanna_Software_Developer_Resume.pdf",
     order: ["mathquest", "stock", "argos", "anchor"],
     skills: [
       ["Languages", ["Python", "TypeScript", "C++", "C", "SQL", "HTML", "CSS"]],
       ["Frontend", ["React.js", "Nuxt 3", "Vue 3", "Tailwind CSS"]],
       ["Backend", ["Node.js", "Express.js", "FastAPI", "Flask", "REST APIs", "Authentication"]],
-      ["Databases", ["PostgreSQL", "MongoDB"]],
+      ["Databases", ["PostgreSQL", "MongoDB, SQL"]],
       ["Tools and deployment", ["Git", "Docker", "Vercel", "Power BI", "IBM Cognos"]],
       ["AI and ML", ["Gemini API", "PyTorch", "scikit-learn", "Computer vision", "Federated learning", "Feature engineering"]],
     ],

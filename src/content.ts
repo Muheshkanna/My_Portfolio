@@ -21,7 +21,7 @@ export const roles: Record<Role, {
     label: "ML engineer",
     title: "Machine learning engineer",
     summary:
-      "I focus on computer vision, federated learning and secure, reliable ML systems. I build end-to-end solutions with Python, PyTorch, scikit-learn and FastAPI, from data pipelines and model training to dashboards and deployment.",
+      "I like building ML systems that people can trust. Most of my work is in computer vision and federated learning, using Python, PyTorch, scikit-learn and FastAPI. I handle the whole job: preparing the data, training the model and putting it on a dashboard people can use.",
     resume: "/Muhesh_Kanna_ML_Engineer_Resume.pdf",
     order: ["anchor", "argos", "mathquest", "stock"],
     skills: [
@@ -37,14 +37,14 @@ export const roles: Record<Role, {
     label: "Software developer",
     title: "Software developer, full-stack",
     summary:
-      "I design, build and ship full-stack applications with React, Nuxt/Vue, TypeScript, Node.js and FastAPI, backed by REST APIs and PostgreSQL or SQL. I work architecture first, from data models and services to dashboards and live deployments, and bring applied machine learning to product features.",
+      "I build full-stack web apps and put them live. I work with React, Nuxt/Vue, TypeScript, Node.js and FastAPI, with PostgreSQL or MongoDB behind them. I plan the data and services first, then build the screens, and add machine learning where it helps.",
     resume: "/Muhesh_Kanna_Software_Developer_Resume.pdf",
     order: ["mathquest", "stock", "argos", "anchor"],
     skills: [
       ["Languages", ["Python", "TypeScript", "C++", "C", "SQL", "HTML", "CSS"]],
       ["Frontend", ["React.js", "Nuxt 3", "Vue 3", "Tailwind CSS"]],
       ["Backend", ["Node.js", "Express.js", "FastAPI", "Flask", "REST APIs", "Authentication"]],
-      ["Databases", ["PostgreSQL", "MongoDB, SQL"]],
+      ["Databases", ["PostgreSQL", "MongoDB"]],
       ["Tools and deployment", ["Git", "Docker", "Vercel", "Power BI", "IBM Cognos"]],
       ["AI and ML", ["Gemini API", "PyTorch", "scikit-learn", "Computer vision", "Federated learning", "Feature engineering"]],
     ],
@@ -63,10 +63,10 @@ export const projects: Record<string, {
   anchor: {
     title: "ANCHOR: dataset and model integrity pipeline",
     dates: "Aug – Sep 2026",
-    outcome: "Checks computer-vision datasets and models for poisoning, backdoors and drift, fully offline.",
+    outcome: "Finds tampered data, backdoored models and data drift in computer-vision projects. Works without internet.",
     points: [
-      "Architected an offline four-module pipeline (data integrity, model integrity, provenance, distribution shift) that detects data poisoning, backdoored models and distribution shift.",
-      "Designed a tamper-evident audit trail using SHA-256 hashing and Ed25519 signatures.",
+      "Built an offline pipeline in four parts (data checks, model checks, provenance and distribution shift) to catch poisoned data and backdoored models.",
+      "Added an audit log signed with SHA-256 and Ed25519, so any edit to it shows up.",
     ],
     stack: "Python, PyTorch, ONNX Runtime, OpenCLIP, FAISS, scikit-learn",
     code: "https://github.com/Muheshkanna/ANCHOR",
@@ -74,10 +74,10 @@ export const projects: Record<string, {
   argos: {
     title: "ARGOS: federated clinical intelligence",
     dates: "Jan – Feb 2026",
-    outcome: "Lets institutions analyse medical data together without sharing the raw records.",
+    outcome: "Hospitals can train a model together while patient records stay where they are.",
     points: [
-      "Implemented a federated-learning system for secure, cross-institution medical data analysis.",
-      "Designed the full-stack architecture and real-time insight layer end-to-end.",
+      "Built a federated learning setup so several institutions can analyse medical data securely.",
+      "Designed the whole app, including the live results screen.",
     ],
     stack: "PyTorch, Flower, FastAPI, Uvicorn, PySyncObj, React, Docker",
     code: "https://github.com/Muheshkanna/Argos--Federated-Clinical-Intelligence",
@@ -85,9 +85,9 @@ export const projects: Record<string, {
   stock: {
     title: "AI-powered stock price predictor",
     dates: "Apr – May 2026",
-    outcome: "A deployed finance dashboard with sign-in, ML price predictions and AI insights.",
+    outcome: "A live stock dashboard where you sign in and see price predictions.",
     points: [
-      "Launched an AI-based financial analytics platform with authentication, ML price predictions, AI insights and modern dashboards, handling 100+ predictions daily.",
+      "Shipped a finance app with login, ML price predictions, AI summaries and dashboards. It handles 100+ predictions a day.",
     ],
     stack: "React 18, Node.js, Express.js, PostgreSQL, Tailwind CSS, Recharts, TradingView Lightweight Charts",
     live: "https://insight-ai-stocks.vercel.app/",
@@ -96,9 +96,9 @@ export const projects: Record<string, {
   mathquest: {
     title: "MathQuest",
     dates: "Oct – Dec 2026",
-    outcome: "Gamified math practice that adapts to each learner and verifies answers deterministically.",
+    outcome: "A maths game that gets easier or harder as you play, and checks every answer with real rules.",
     points: [
-      "Built a gamified adaptive math platform with deterministic AST answer verification and Bayesian Knowledge Tracing, powered by Gemini AI.",
+      "Answers are checked by parsing the maths (AST), Bayesian Knowledge Tracing tracks what each player knows, and Gemini powers the AI features.",
     ],
     stack: "Nuxt 3, Vue 3, TypeScript, Python, FastAPI, Gemini API, Vercel",
     live: "https://potterhead-math-quest.vercel.app/",
@@ -112,8 +112,8 @@ export const experience = [
     org: "Gradtwin",
     dates: "Jun – Jul 2026",
     points: [
-      "Trained and evaluated regression and classification models, tuning hyperparameters to reach production-grade accuracy.",
-      "Engineered data preprocessing pipelines and applied feature engineering, model evaluation and deployment workflows.",
+      "Trained and tested regression and classification models, and tuned them to improve accuracy.",
+      "Cleaned and prepared data, created features, evaluated models and helped deploy them.",
     ],
   },
   {
@@ -121,7 +121,7 @@ export const experience = [
     org: "IBM Cognos Analytics",
     dates: "Mar – Apr 2026",
     points: [
-      "Developed interactive dashboards and reports in IBM Cognos Analytics, turning raw datasets into actionable insight for stakeholder-level decisions.",
+      "Built dashboards and reports in IBM Cognos Analytics that helped stakeholders make decisions from raw data.",
     ],
   },
 ];

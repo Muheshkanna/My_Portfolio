@@ -124,15 +124,15 @@ const Proof = ({ r }: { r: R }) => {
   const skill = skills.includes(pickd) ? pickd : skills[0];
   return (
     <section className="proof">
-      <h2>Which skill are you hiring for?</h2>
-      <p>Pick one to see the projects that use it.</p>
+      <h2>Find projects by skill</h2>
+      <p>Choose a tool to see where I used it.</p>
       <div className="picks">{skills.map((k) => <button key={k} aria-pressed={k === skill} onClick={() => setPick(k)}>{k}</button>)}</div>
       <div className="hits">
         {r.order.map((id) => {
           const p = projects[id], on = p.stack.split(", ").includes(skill);
           return (
             <a key={id} className={on ? "on" : ""} href={p.live ?? p.code} {...ext}>
-              <b>{p.title}</b><span>{on ? p.outcome : `Does not list ${skill}`}</span>
+              <b>{p.title}</b><span>{on ? p.outcome : `${skill} isn’t listed here`}</span>
             </a>
           );
         })}
@@ -306,7 +306,7 @@ const Index = () => {
 
       {role === "ml" && <footer id="contact">
         <div className="wrap">
-          <h2>I’m available immediately for full-time roles.</h2>
+          <h2>I can start right away.</h2>
           <p>Email is the quickest way to reach me. {profile.phone}</p>
           <div className="btns">
             <a className="btn main" href={`mailto:${profile.email}`}>{profile.email}</a>

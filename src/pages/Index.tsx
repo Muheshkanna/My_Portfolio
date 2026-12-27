@@ -1,7 +1,11 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { Suspense, useEffect, useRef, useState, type ReactNode } from "react";
 import { flushSync } from "react-dom";
 import { profile, roles, results, projects, experience, education, type Role } from "@/content";
 import "@/portfolio.css";
+import ThemeSearch from "@/themes/ThemeSearch";
+import ThemedView, { themeVars } from "@/themes/ThemedView";
+import { useTheme } from "@/themes/useTheme";
+import { worlds } from "@/themes/worlds";
 
 const flows: Record<string, string[]> = {
   anchor: ["Data integrity", "Model integrity", "Provenance", "Distribution shift"],
@@ -252,7 +256,14 @@ const SDEView = ({ r, toggle }: { r: R; toggle: ReactNode }) => (
 
 const Index = () => {
   const [role, setRole] = useState<Role>(() =>
-    new URLSearchParams(window.location.search).get("role") === "sde" ? "sde" : "ml");
+    {
+    let saved: string | null = null;
+    try { saved = localStorage.getItem("role"); } catch { /* storage blocked */ }
+    return (new URLSearchParams(window.location.search).get("role") ?? saved) === "sde" ? "sde" : "ml";
+  });
+  const t = useTheme();
+  const theme = t.choice.theme;
+  const World = worlds[t.choice.id]?.[role];
   const r = roles[role];
   const bar = useRef<HTMLDivElement>(null);
 
@@ -261,12 +272,13 @@ const Index = () => {
     url.searchParams.set("role", role);
     window.history.replaceState(null, "", url);
     document.documentElement.dataset.theme = role;
+    try { localStorage.setItem("role", role); } catch { /* storage blocked */ }
     const io = new IntersectionObserver((es) => es.forEach((e) => {
       if (e.isIntersecting) e.target.classList.add("in");
     }));
     document.querySelectorAll(".rv").forEach((el) => io.observe(el));
     return () => io.disconnect();
-  }, [role]);
+  }, [role, theme]);
 
   useEffect(() => {
     const onScroll = () => {
@@ -292,19 +304,21 @@ const Index = () => {
   );
 
   return (
-    <div className={`pf ${role}`} id="top">
+    <div className={theme ? `pf themed motion-${theme.motion} decor-${theme.decor}` : `pf ${role}`} style={theme ? themeVars(theme) : undefined} id="top">
+      {theme && <div key={JSON.stringify(theme)} className="wipe" aria-hidden>{theme.name}</div>}
       <header className="top">
         <nav className="wrap" aria-label="Main">
           <a href="#top"><b>{profile.name}</b></a>
-          {role === "ml" && toggle}
+          {(theme || role === "ml") && toggle}
           <span><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></span>
         </nav>
         <div ref={bar} className="bar" />
       </header>
 
-      {role === "ml" ? <MLView r={r} /> : <SDEView r={r} toggle={toggle} />}
+      <ThemeSearch t={t} />
+      {World ? <Suspense fallback={<p className="wrap">Loading the theme…</p>}><World /></Suspense> : theme ? <ThemedView role={role} theme={theme} /> : role === "ml" ? <MLView r={r} /> : <SDEView r={r} toggle={toggle} />}
 
-      {role === "ml" && <footer id="contact">
+      {!theme && role === "ml" && <footer id="contact">
         <div className="wrap">
           <h2>I can start right away.</h2>
           <p>Email is the quickest way to reach me. {profile.phone}</p>

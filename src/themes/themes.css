@@ -1,0 +1,41 @@
+@import url('https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;800&display=swap');
+.ts{text-align:center;padding-top:2rem;padding-bottom:1rem}
+.ts label{display:block;font-weight:600;font-size:1.25rem;margin-bottom:.8rem}
+.ts-bar{display:flex;max-width:42rem;margin:auto;border:2px solid var(--ink);border-radius:99px;background:var(--card);padding:5px;transition:box-shadow .3s}
+.ts-bar:focus-within{box-shadow:0 0 0 5px var(--hi)}
+.ts-bar input{flex:1;min-width:0;background:transparent;border:0;outline:0;padding:0 1rem;color:var(--ink)}
+.ts-bar button{background:var(--ink);color:var(--bg);border-radius:99px;padding:.6rem 1.3rem;font-weight:600}
+.ts-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin-top:.8rem}
+.ts-chips button{border:1px solid var(--line);border-radius:99px;padding:.2rem .9rem;font-size:.9rem}
+.ts-chips button[aria-pressed=true]{background:var(--hi);color:var(--on)}
+.pf.themed{overflow-x:clip}
+.pf.themed h1,.pf.themed h2,.pf.themed h3{font-family:var(--head)}
+.pf.themed .btn{border-radius:var(--r)}
+.pf.themed .btn.main{background:var(--hi);color:var(--on);border-color:var(--hi)}
+.pf.decor-grid{background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:40px 40px}
+.tv{position:relative;z-index:1;padding-bottom:5rem}
+.tv-hero{padding:3rem 0;max-width:48rem}
+.pf.themed .tv h1{font-size:clamp(2.8rem,8vw,6rem);animation:up .9s both}
+.tv-role{color:var(--hi);font-size:1.5rem;font-weight:600;margin:.5rem 0}
+.tv-stats,.tv-skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1rem;margin-top:2rem}
+.tv-stats li,.tv-skills>div,.tv-time>div,.tv-projects article{background:var(--card);border:1px solid var(--line);border-radius:var(--r);transition:transform .35s,box-shadow .35s}
+.tv-stats li,.tv-skills>div,.tv-time>div{padding:1.5rem}
+.tv-stats b{font:800 3rem var(--head);color:var(--hi)}
+.tv-time{display:grid;gap:1rem;border-left:4px solid var(--hi);padding-left:1.2rem}
+.tv-projects{display:grid;gap:2rem}
+.tv-projects article{overflow:hidden;min-width:0}
+.tv-body{padding:1.5rem}
+.art{min-height:9rem;display:flex;align-items:flex-end;padding:1.2rem;background:radial-gradient(circle at 80% 30%,#fff8 0 2.2rem,transparent 2.3rem),linear-gradient(135deg,var(--hi),var(--a2));color:var(--on);font:800 1.5rem var(--head);transition:background-size .4s,filter .4s}
+.tv-projects article:hover{transform:translateY(-8px);box-shadow:0 20px 45px #0004}
+.tv-projects article:hover .art{filter:saturate(1.5)}
+@media(min-width:900px){.tv-projects.grid{grid-template-columns:1fr 1fr}.tv-projects.list article{display:grid;grid-template-columns:2fr 3fr}.tv-projects.stagger{grid-template-columns:1fr 1fr;padding-bottom:4rem}.tv-projects.stagger article:nth-child(even){transform:translateY(4rem) rotate(1deg)}.tv-projects.stagger article:hover{transform:rotate(-1deg) scale(1.02)}}
+.motion-calm .tv *{animation-duration:.4s}
+.motion-playful .tv-skills>div:hover{transform:rotate(-2deg) scale(1.04)}
+.motion-cinematic .tv section h2{text-shadow:0 0 28px var(--hi)}
+.decor{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:-1}
+.decor i{position:absolute;top:-5vh;width:11px;height:11px;background:var(--hi);opacity:.55;animation:fall linear infinite}
+.petals i{border-radius:100% 0}.stars i{width:4px;height:4px;border-radius:50%}
+@keyframes fall{to{transform:translate(9vw,112vh) rotate(540deg)}}
+.wipe{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:var(--hi);color:var(--on);font:800 clamp(2rem,7vw,5rem) var(--head);pointer-events:none;animation:wipe 1s forwards}
+@keyframes wipe{0%,45%{clip-path:circle(150%)}100%{clip-path:circle(0);visibility:hidden}}
+@media(prefers-reduced-motion:reduce){.wipe,.decor{display:none}}

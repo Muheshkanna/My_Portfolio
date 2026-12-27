@@ -1,0 +1,19 @@
+.pf .ft{background:linear-gradient(160deg,#e6fbff,#f7f9fc 45%,#dcecff);color:#0d2340;overflow-x:clip}
+.pf .ft h1,.pf .ft h2,.pf .ft h3{font-family:Unbounded,system-ui,sans-serif}.ft h1{font-size:clamp(2.4rem,6vw,4.6rem)}
+.ft .x-card{background:#ffffffb8;border:1px solid #fff;border-radius:28px;box-shadow:0 14px 40px #1d6fd61f;backdrop-filter:blur(12px)}
+.ft .x-card:hover{translate:0 -10px;box-shadow:0 30px 60px #0891b23d,inset 0 0 0 2px #22d3ee}
+.ft .x-tags li{border-radius:99px}.ft .x-tags li:hover{background:#0d2340;color:#fff;scale:1.15}
+.ft .sm-links a,.ft-ctrl button{border:0;border-radius:99px;background:#0d2340;color:#fff;transition:.3s}
+.ft .sm-links a:hover,.ft-ctrl button:hover{background:#0e7490;box-shadow:0 0 0 7px #22d3ee55}
+.ft-hero{padding-top:3rem;max-width:54rem;animation:ft-in 1s cubic-bezier(.2,.8,.2,1)}@keyframes ft-in{from{transform:perspective(900px) translateZ(-300px);opacity:.2}}
+.ft-stage{height:17rem;perspective:1100px;display:grid;place-items:center}
+.ft-ring{position:relative;width:13rem;height:12rem;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.3,1.2,.4,1)}
+.ft-ring button{position:absolute;inset:0;border:2px solid #06b6d4;border-radius:24px;background:repeating-linear-gradient(#22d3ee22 0 3px,#ffffffaa 3px 7px);font:700 1.2rem Unbounded,sans-serif;box-shadow:0 0 30px #22d3ee66}
+.ft-ctrl{display:flex;justify-content:center;gap:.8rem;margin:.5rem 0 1.5rem}.ft-ctrl button{padding:.5rem 1.2rem;font-weight:700}
+.ft .x-in{animation:ft-form .6s}@keyframes ft-form{from{filter:blur(12px);scale:.96}}
+.ft-window{transition:transform .2s ease-out}
+.ft-space .ft-hero{margin-top:2rem;padding:clamp(1.5rem,4vw,3.5rem);background:#ffffffaa;border-radius:36px;box-shadow:0 30px 70px #1d6fd626}
+.ft-apps{display:grid;gap:2rem}.ft-window .x-card{height:100%}
+.ft-dock{position:sticky;bottom:1rem;z-index:20;display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;width:max-content;max-width:100%;margin:2rem auto 0;padding:.6rem;border-radius:99px;background:#0d2340e6;color:#fff}
+.ft-dock a{padding:.4rem 1rem;border-radius:99px;transition:.2s}.ft-dock a:hover{background:#22d3ee;color:#0d2340;translate:0 -10px}
+@media(min-width:900px){.ft-apps{grid-template-columns:1fr 1fr}}

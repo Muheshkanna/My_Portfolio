@@ -1,0 +1,26 @@
+.pf .cy{background:#06262a linear-gradient(#2fffb30d 1px,transparent 1px) 0 0/100% 4px;color:#d8fff1}
+.pf .cy h1,.pf .cy h2,.pf .cy h3,.cy code,.cy-term,.cy-gate{font-family:ui-monospace,Consolas,monospace}
+.cy h2{color:#2fffb3}.cy h2:before{content:'> '}
+.cy .x-card{background:#0a353a;border:1px solid #2fffb366}
+.cy .x-card:hover{border-color:#2fffb3;box-shadow:0 0 24px #2fffb344;animation:cy-glitch .3s steps(3)}
+@keyframes cy-glitch{33%{translate:-5px 2px;filter:hue-rotate(80deg)}66%{translate:5px -2px}}
+.cy .x-tags li:hover{background:#2fffb3;color:#06262a}
+.cy .sm-links a:hover{background:#2fffb3;color:#06262a;box-shadow:6px 6px 0 #ff5470}
+.cy-radar-row{display:grid;gap:2rem;align-items:center;padding-top:3rem}
+.cy-radar{position:relative;justify-self:center;width:min(100%,20rem);aspect-ratio:1;border-radius:50%;border:2px solid #2fffb3;background:repeating-radial-gradient(circle,transparent 0 2.4rem,#2fffb355 2.4rem 2.5rem);overflow:hidden}
+.cy-radar i:first-child{position:absolute;inset:0;background:conic-gradient(#2fffb3aa,transparent 80deg);animation:cy-turn 3s linear infinite}@keyframes cy-turn{to{rotate:360deg}}
+.cy-radar i+i{position:absolute;width:12px;height:12px;border-radius:50%;background:#ff5470;top:28%;left:62%;animation:cy-ping 1.5s infinite}.cy-radar i+i+i{top:66%;left:30%;animation-delay:.7s}
+@keyframes cy-ping{70%{box-shadow:0 0 0 16px #ff547000}0%{box-shadow:0 0 0 0 #ff5470}}
+.cy-log{display:grid;gap:4px;margin-bottom:1.5rem}
+.cy-log button{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;text-align:left;padding:1rem;background:#0a353a;border-left:4px solid #2fffb3;transition:.2s}
+.cy-log span{flex:1;min-width:12rem;font-weight:700}.cy-log button:hover{padding-left:2rem;background:#10474d}
+.cy-log [aria-pressed=true]{border-color:#ff5470;background:#3a2430}
+.cy .x-in{animation:cy-load .5s steps(10)}@keyframes cy-load{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+.cy-term{margin-top:2rem;padding:clamp(1.2rem,4vw,3rem);background:#031a1d;border:1px solid #2fffb3;border-top-width:2.2rem;border-radius:10px}
+.cy-caret{display:inline-block;width:.6em;height:1.1em;margin-left:.3em;background:#2fffb3;vertical-align:text-bottom;animation:cy-blink 1s steps(2) infinite}@keyframes cy-blink{50%{opacity:0}}
+.cy-gate{width:max-content;margin:1rem auto 0;border:2px solid #ff5470;padding:.6rem 1.4rem;border-radius:8px}
+.cy-hosts{display:grid;grid-template-columns:repeat(2,1fr);gap:2.5rem 1rem;padding:2.5rem 0}
+.cy-hosts button{position:relative;border:2px solid #2fffb3;border-radius:8px;padding:1.2rem .5rem;font-weight:700;background:#0a353a;transition:.25s}
+.cy-hosts button:before{content:'';position:absolute;left:50%;bottom:100%;height:2.5rem;border-left:3px dashed #2fffb3;animation:cy-blink .8s steps(2) infinite}
+.cy-hosts button:hover{translate:0 -6px;box-shadow:0 0 0 6px #2fffb333}.cy-hosts [aria-pressed=true]{background:#2fffb3;color:#06262a}
+@media(min-width:900px){.cy-radar-row{grid-template-columns:1.5fr 1fr}.cy-hosts{grid-template-columns:repeat(4,1fr)}}

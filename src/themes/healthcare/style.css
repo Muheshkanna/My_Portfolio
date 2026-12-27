@@ -1,0 +1,18 @@
+.pf .hc{background:#f2fbfa;color:#0f3d3e}
+.hc .x-card{background:#fff;border:1px solid #bfe5e1;border-radius:20px;box-shadow:0 6px 20px #0f766e14}
+.hc .x-card:hover{animation:hc-beat .8s;border-color:#e5484d}@keyframes hc-beat{15%{scale:1.035}30%{scale:1}45%{scale:1.025}}
+.hc .x-tags li{border-radius:99px}.hc .x-tags li:hover{background:#0f766e;color:#fff}
+.hc .sm-links a{border-radius:99px;color:#0f766e}.hc .sm-links a:hover{background:#0f766e;color:#fff;box-shadow:0 0 0 6px #0f766e33}
+.hc-scan{position:relative;overflow:hidden;margin-top:1.5rem;padding:clamp(1.5rem,5vw,4rem);border-radius:32px;background:#d9f3f0}
+.hc-beam{position:absolute;left:0;right:0;height:5rem;background:linear-gradient(transparent,#14b8a666,#0f766e);animation:hc-sweep 3.5s ease-in-out infinite alternate;pointer-events:none}@keyframes hc-sweep{from{top:-5rem}to{top:100%}}
+.hc-deck{display:grid;gap:1.5rem;align-items:start}
+.hc-slices{display:grid;gap:.7rem}.hc-slices button{width:100%;text-align:left;padding:1rem 1.2rem;border-left:8px solid #bfe5e1;background:#fff;font-weight:700;transition:.3s}
+.hc-slices button:hover{translate:10px 0;border-color:#14b8a6}.hc-slices [aria-pressed=true]{border-color:#e5484d;background:#fff1f1}
+.hc .x-in{animation:hc-reveal .7s}@keyframes hc-reveal{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+.pf .hc-ward{background:#0e3b43;color:#eafff9}
+.hc-ward .x-card{background:#14505a;border-color:#3f8f8a}
+.hc-ward .sm-links a{color:#7dffc4}.hc-ward .sm-links a:hover{color:#fff}
+.hc-screen{padding-top:3rem;max-width:56rem}
+.hc-ecg{display:block;width:100%;height:4rem;fill:none;stroke:#5dffb0;stroke-width:3}.hc-ecg path{stroke-dasharray:35 65;animation:hc-trace 2.4s linear infinite}@keyframes hc-trace{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+.hc-channel{margin-bottom:2rem;border-top:1px solid #3f8f8a;padding-top:1rem}.hc-channel:hover .hc-ecg{stroke:#ff6b6f}.hc-channel:hover .hc-ecg path{animation-duration:1s}
+@media(min-width:900px){.hc-deck{grid-template-columns:20rem 1fr}}

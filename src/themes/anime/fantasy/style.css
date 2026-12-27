@@ -1,0 +1,39 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&display=swap');
+.pf .df{background:#241a33;color:#f3e9d8;padding:0 clamp(1rem,5vw,5rem) 4rem;font-size:1.1rem;position:relative}
+.pf .df h1,.pf .df h2,.pf .df h3{font-family:Cinzel,Georgia,serif}
+.df h1{font-size:clamp(2.5rem,7vw,5.5rem)}.df h2{font-size:clamp(1.8rem,4vw,2.8rem);text-align:center;color:#ffb257;margin-bottom:1.5rem}
+.df section{padding-top:4rem;scroll-margin-top:5rem}
+.df:after{content:'';position:fixed;inset:0;pointer-events:none;background:radial-gradient(2px 2px at 20% 30%,#ffb257,transparent),radial-gradient(3px 3px at 70% 80%,#ff7a3d,transparent),radial-gradient(2px 2px at 45% 60%,#ffd08a,transparent);background-size:260px 300px;animation:df-embers 14s linear infinite;opacity:.6}
+@keyframes df-embers{to{background-position:60px -900px}}
+.df-altar{position:relative;text-align:center;overflow:hidden;margin-top:1.5rem;padding:clamp(2rem,6vw,5rem) 1rem;border:3px double #ffb257;border-radius:50% 50% 12px 12px/18% 18% 12px 12px;background:radial-gradient(circle,#4a2b5e,#241a33 70%)}
+.df-altar>*:not(svg){position:relative;max-width:44rem;margin-inline:auto}
+.df-circle{position:absolute;left:50%;top:50%;width:min(110%,42rem);translate:-50% -50%;fill:none;stroke:#ffb257;stroke-width:.7;opacity:.3;animation:df-turn 60s linear infinite}
+@keyframes df-turn{to{rotate:360deg}}
+.df .sm-links{display:flex;flex-wrap:wrap;justify-content:center;gap:.8rem;margin-top:1.2rem}
+.df .sm-links a{border:2px solid currentColor;padding:.55rem 1.2rem;font-weight:700;transition:.35s}
+.df .sm-links a:hover{background:#ffb257;color:#241a33;box-shadow:0 0 28px #ff7a3d;letter-spacing:.06em}
+.df-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1.2rem;padding-top:2rem}
+.df-rune{background:#33254a;border:1px solid #ffb25766;padding:1.5rem;transition:.4s}
+.df-rune:hover{border-color:#ffb257;box-shadow:inset 0 0 30px #ff7a3d66,0 0 20px #ff7a3d55;translate:0 -5px}
+li.df-rune b{font:800 2.8rem Cinzel,serif;color:#ffb257}
+.df-parch{background:#f1e2c0;color:#2a1a12;padding:1.6rem;box-shadow:inset 0 0 40px #a9783a66,0 10px 24px #0005}
+.df-book{max-width:56rem;margin:1.2rem auto;background:linear-gradient(90deg,#f1e2c0 46%,#c9ab74 50%,#f1e2c0 54%);color:#2a1a12;border:12px solid #6b2a2a;border-radius:8px;padding:clamp(1.3rem,5vw,3.5rem);transform-origin:left;animation:df-flip .6s ease-out}
+@keyframes df-flip{from{transform:perspective(1400px) rotateY(-55deg);filter:brightness(.5)}}
+.df-tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem}
+.df-tabs button,.df-seal{border:2px solid #ffb257;padding:.4rem 1rem;font-weight:700;transition:.25s}
+.df-tabs button:hover,.df-tabs button[aria-pressed=true]{background:#ffb257;color:#241a33}
+.df .df-pts{list-style:"✦ ";padding-left:1.2rem;margin:.8rem 0}
+.df .df-sigils{display:flex;flex-wrap:wrap;gap:.5rem;margin:.8rem 0}
+.df-sigils li{border:1px solid currentColor;border-radius:99px;padding:.15rem .75rem;transition:.25s}
+.df-sigils li:hover{box-shadow:0 0 14px #ff7a3d;background:#6b2a2a;color:#fff}
+.df-parch .sm-links a:hover{color:#2a1a12}
+.df-banner{text-align:center;margin:0 auto;max-width:50rem;padding:3rem 2rem 4rem;background:#6b2a2a;clip-path:polygon(0 0,100% 0,100% 100%,50% 88%,0 100%);animation:df-unfurl .9s ease-out}
+@keyframes df-unfurl{from{clip-path:polygon(0 0,100% 0,100% 0,50% 0,0 0)}}
+.df-board{display:grid;gap:2rem;margin-top:1.5rem;padding:clamp(1rem,3vw,2.5rem);background:repeating-linear-gradient(#5a3b26 0 60px,#4a2f1e 60px 64px);border:12px solid #33200f;align-items:start}
+.df-board .df-parch{position:relative;rotate:-1.2deg;transition:.3s}.df-board .df-parch:nth-child(even){rotate:1.4deg}
+.df-board .df-parch:before{content:'';position:absolute;top:-8px;left:50%;width:16px;height:16px;border-radius:50%;background:#b83227;box-shadow:0 3px 4px #0008}
+.df-board .df-parch:hover,.df-board .df-parch.open{rotate:0deg;scale:1.02}
+.df-seal{margin-top:1.2rem;background:#6b2a2a;color:#fff;border-color:#6b2a2a;border-radius:99px}.df-seal:hover{rotate:-4deg;scale:1.08}
+.df-shelf{display:grid;gap:.5rem;padding:1.2rem 0;border-bottom:8px ridge #7a5230}
+@media(min-width:900px){.df-board{grid-template-columns:1fr 1fr}.df-board .open{grid-column:1/-1;order:-1}.df-shelf{grid-template-columns:14rem 1fr}}
+@media(prefers-reduced-motion:reduce){.df *,.df:after{animation:none!important;transition:none!important}}

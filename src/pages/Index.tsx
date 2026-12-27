@@ -1,293 +1,324 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { flushSync } from "react-dom";
 import { profile, roles, results, projects, experience, education, type Role } from "@/content";
+import "@/portfolio.css";
 
-const lnk =
-  "underline underline-offset-4 decoration-border hover:decoration-primary hover:text-primary transition-colors";
+const flows: Record<string, string[]> = {
+  anchor: ["Data integrity", "Model integrity", "Provenance", "Distribution shift"],
+  argos: ["Institutions keep raw records", "Federated learning", "Real-time insights"],
+  stock: ["Authentication", "ML price predictions", "AI insights", "Dashboards"],
+  mathquest: ["AST answer verification", "Bayesian Knowledge Tracing", "Gemini AI"],
+};
+type R = (typeof roles)[Role];
+const ext = { target: "_blank", rel: "noopener noreferrer" };
 
-/* ---------- AI/ML hero visual: an embedding space with flagged outliers ---------- */
-const EmbeddingField = () => {
-  const ref = useRef<HTMLCanvasElement>(null);
+const Count = ({ value }: { value: string }) => {
+  const end = parseInt(value, 10);
+  const ref = useRef<HTMLParagraphElement>(null);
+  const [n, setN] = useState(end);
   useEffect(() => {
-    const c = ref.current!;
-    const g = c.getContext("2d")!;
-    const v = (n: string) => `hsl(${getComputedStyle(document.documentElement).getPropertyValue(n).trim()})`;
-    const good = v("--primary"), bad = v("--accent");
-    const centers = [[0.18, 0.4], [0.5, 0.72], [0.84, 0.32]];
-    const pts = Array.from({ length: 160 }, (_, i) => ({
-      k: i % 3, a: Math.random() * 6.28, r: 0.02 + Math.random() * 0.1, s: 0.2 + Math.random() * 0.5,
-      bad: i < 6, bx: 0.1 + Math.random() * 0.8, by: 0.1 + Math.random() * 0.8,
-    }));
-    let w = 0, h = 0, raf = 0;
-    const size = () => { w = c.width = c.offsetWidth; h = c.height = c.offsetHeight; };
-    const draw = (t: number) => {
-      g.clearRect(0, 0, w, h);
-      const m = Math.min(w, h) * 1.3;
-      pts.forEach((p) => {
-        const a = p.a + (t / 1000) * p.s * 0.4;
-        const x = p.bad ? p.bx * w + Math.cos(a) * 6 : centers[p.k][0] * w + Math.cos(a) * p.r * m;
-        const y = p.bad ? p.by * h + Math.sin(a) * 6 : centers[p.k][1] * h + Math.sin(a) * p.r * m;
-        g.beginPath();
-        g.fillStyle = p.bad ? bad : good;
-        g.globalAlpha = p.bad ? 1 : 0.5;
-        g.arc(x, y, p.bad ? 3.5 : 2, 0, 6.28);
-        g.fill();
-        if (p.bad) { g.beginPath(); g.strokeStyle = bad; g.globalAlpha = 0.5; g.arc(x, y, 8 + Math.sin(t / 400 + p.a) * 3, 0, 6.28); g.stroke(); }
-      });
-    };
-    const loop = (t: number) => { draw(t); raf = requestAnimationFrame(loop); };
-    size();
-    window.addEventListener("resize", size);
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) draw(0); else raf = requestAnimationFrame(loop);
-    return () => { cancelAnimationFrame(raf); window.removeEventListener("resize", size); };
-  }, []);
-  return <canvas ref={ref} aria-hidden className="absolute inset-0 h-full w-full" />;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let raf = 0;
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      io.disconnect();
+      let start = 0;
+      const tick = (t: number) => {
+        start ||= t;
+        const k = Math.min((t - start) / 1200, 1);
+        setN(Math.round(end * (1 - (1 - k) ** 3)));
+        if (k < 1) raf = requestAnimationFrame(tick);
+      };
+      raf = requestAnimationFrame(tick);
+    });
+    io.observe(ref.current!);
+    return () => { io.disconnect(); cancelAnimationFrame(raf); };
+  }, [end]);
+  return <p ref={ref} className="big">{n}{value.replace(String(end), "")}</p>;
 };
 
-/* ---------- Full-stack hero visual: a layered stack that spreads on hover ---------- */
-const StackVisual = () => (
-  <div className="stack relative mx-auto h-72 w-full max-w-sm" aria-hidden>
-    {[
-      ["Frontend", "React, Nuxt, TypeScript", "bg-accent"],
-      ["API", "FastAPI, Node", "bg-primary"],
-      ["Data", "PostgreSQL, SQL", "bg-card"],
-    ].map(([n, s, bg], i) => (
-      <div key={n} className={`layer win absolute left-0 right-0 p-5 ${bg}`} style={{ top: i * 78, ["--i" as string]: i, zIndex: 3 - i }}>
-        <p className="font-display text-xl font-bold">{n}</p>
-        <p className="font-mono text-sm">{s}</p>
+const Tags = ({ items }: { items: string[] }) => (
+  <ul className="tags">{items.map((s) => <li key={s}>{s}</li>)}</ul>
+);
+const Points = ({ items }: { items: string[] }) => (
+  <ul className="pts">{items.map((s) => <li key={s}>{s}</li>)}</ul>
+);
+
+
+const Links = ({ id }: { id: string }) => {
+  const p = projects[id];
+  return (
+    <div className="btns">
+      {p.live && <a className="btn main" href={p.live} {...ext}>Live app</a>}
+      <a className="btn" href={p.code} {...ext}>Source code</a>
+    </div>
+  );
+};
+const Hello = ({ r }: { r: R }) => (
+  <>
+    <h1>{profile.name}</h1>
+    <h3 className="role">{r.title}</h3>
+    <p>{r.summary}</p>
+    <div className="btns">
+      <a className="btn main" href={r.resume} download>Download resume</a>
+      <a className="btn" href={profile.github} {...ext}>GitHub</a>
+      <a className="btn" href={profile.linkedin} {...ext}>LinkedIn</a>
+    </div>
+  </>
+);
+const Facts = () => <dl className="facts">{profile.facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>;
+const Stats = () => <ul className="stats">{results.map(([n, t]) => <li key={n}><Count value={n} /><p>{t}</p></li>)}</ul>;
+const Rows = ({ list }: { list: { a: string; t: string; s: string; points?: string[] }[] }) => (
+  <div className="line">
+    {list.map((e) => (
+      <div key={e.t} className="item rv">
+        <p className="when">{e.a}</p>
+        <div><h3>{e.t}</h3><p>{e.s}</p>{e.points && <Points items={e.points} />}</div>
       </div>
     ))}
   </div>
 );
-
-const Section = ({ id, title, sde, children }: { id: string; title: string; sde: boolean; children: ReactNode }) => (
-  <section id={id} className="scroll-mt-16 border-t border-border py-14">
-    <h2 className="mb-9 font-display text-3xl tracking-tight">
-      {sde ? <span className="-rotate-1 inline-block border-2 border-foreground bg-accent px-3 py-0.5 font-bold text-accent-foreground">{title}</span> : <span className="font-medium">{title}</span>}
-    </h2>
-    {children}
-  </section>
+const History = ({ middle }: { middle?: ReactNode }) => (
+  <>
+    <section id="experience"><Title t="Experience" />
+      <Rows list={experience.map((e) => ({ a: e.dates, t: e.role, s: e.org, points: e.points }))} />
+    </section>
+    {middle}
+    <section id="education"><Title t="Education" />
+      <Rows list={education.map((e) => ({ a: e.dates, t: e.name, s: `${e.where}, ${e.note}` }))} />
+    </section>
+  </>
 );
 
-const Row = ({ meta, children }: { meta: string; children: ReactNode }) => (
-  <div className="grid gap-2 py-6 first:pt-0 last:pb-0 md:grid-cols-[11rem_1fr] md:gap-8">
-    <p className="font-mono text-sm text-muted-foreground">{meta}</p>
-    <div>{children}</div>
-  </div>
+/* ML: tools feed forward into focus areas */
+const tools = ["Python", "PyTorch", "scikit-learn", "FastAPI"];
+const focus = ["Computer vision", "Federated learning", "Secure ML"];
+const ys = (n: number) => Array.from({ length: n }, (_, i) => 40 + (i * 320) / (n - 1));
+const Net = () => {
+  const [on, setOn] = useState<number | null>(null);
+  const a = ys(4), h = ys(5), o = ys(3);
+  return (
+    <svg className="net" viewBox="0 0 520 400" role="img" aria-label={`${tools.join(", ")} feeding into ${focus.join(", ")}`}>
+      {a.map((y, i) => h.map((z, j) => <line key={`a${i}${j}`} className={on === i ? "hot" : ""} x1={130} y1={y} x2={260} y2={z} />))}
+      {h.map((z, j) => o.map((y, k) => <line key={`b${j}${k}`} className={on !== null ? "warm" : ""} x1={260} y1={z} x2={370} y2={y} />))}
+      {a.map((y, i) => (
+        <g key={i} onPointerEnter={() => setOn(i)} onPointerLeave={() => setOn(null)}>
+          <circle cx={130} cy={y} r={13} /><text x={108} y={y + 5} textAnchor="end">{tools[i]}</text>
+        </g>
+      ))}
+      {h.map((y) => <circle key={y} cx={260} cy={y} r={10} />)}
+      {o.map((y, i) => (
+        <g key={y}><circle cx={370} cy={y} r={13} />
+          {focus[i].split(" ").map((w, j) => <text key={w} x={392} y={y + j * 17 - 3}>{w}</text>)}
+        </g>
+      ))}
+    </svg>
+  );
+};
+
+/* Recruiter shortcut: pick a skill, see where it was used */
+const Proof = ({ r }: { r: R }) => {
+  const all = r.order.flatMap((id) => projects[id].stack.split(", "));
+  const skills = [...new Set(all)].sort((a, b) => all.filter((x) => x === b).length - all.filter((x) => x === a).length).slice(0, 12);
+  const [pickd, setPick] = useState(skills[0]);
+  const skill = skills.includes(pickd) ? pickd : skills[0];
+  return (
+    <section className="proof">
+      <h2>Which skill are you hiring for?</h2>
+      <p>Pick one to see the projects that use it.</p>
+      <div className="picks">{skills.map((k) => <button key={k} aria-pressed={k === skill} onClick={() => setPick(k)}>{k}</button>)}</div>
+      <div className="hits">
+        {r.order.map((id) => {
+          const p = projects[id], on = p.stack.split(", ").includes(skill);
+          return (
+            <a key={id} className={on ? "on" : ""} href={p.live ?? p.code} {...ext}>
+              <b>{p.title}</b><span>{on ? p.outcome : `Does not list ${skill}`}</span>
+            </a>
+          );
+        })}
+      </div>
+    </section>
+  );
+};
+
+const spot = (e: React.PointerEvent<HTMLElement>) => {
+  const b = e.currentTarget.getBoundingClientRect();
+  e.currentTarget.style.setProperty("--x", `${e.clientX - b.left}px`);
+  e.currentTarget.style.setProperty("--y", `${e.clientY - b.top}px`);
+};
+
+const MLView = ({ r }: { r: R }) => (
+  <main>
+    <div className="aurora">
+      <div className="wrap hero">
+        <div>
+          <p className="role">{r.title}</p>
+          <h1 aria-label={profile.name}>
+            {profile.name.split(" ").map((w) => (
+              <span key={w} className="word" aria-hidden>{[...w].map((l, i) => <i key={i} style={{ ["--i" as string]: i }}>{l}</i>)}</span>
+            ))}
+          </h1>
+          <p>{r.summary}</p>
+          <div className="btns">
+            <a className="btn main" href={r.resume} download>Download resume</a>
+            <a className="btn" href={profile.github} {...ext}>GitHub</a>
+            <a className="btn" href={profile.linkedin} {...ext}>LinkedIn</a>
+          </div>
+        </div>
+        <Net />
+      </div>
+    </div>
+    <div className="wrap">
+      <ul className="orbs">{results.map(([n, t]) => <li key={n}><div><Count value={n} /></div><p>{t}</p></li>)}</ul>
+      <Facts />
+      <Proof r={r} />
+      <section id="projects"><h2>Projects</h2>
+        {r.order.map((id) => {
+          const p = projects[id];
+          return (
+            <article key={id} className="panel" onPointerMove={spot}>
+              <div>
+                <p>{p.dates}</p><h3>{p.title}</h3><p className="outcome">{p.outcome}</p>
+                <Points items={p.points} />
+                <Tags items={p.stack.split(", ")} />
+                <Links id={id} />
+              </div>
+              <ol className="chain">{flows[id]?.map((t, j) => <li key={t} style={{ ["--i" as string]: j }}><span>{t}</span></li>)}</ol>
+            </article>
+          );
+        })}
+      </section>
+      <section id="skills"><h2>Skills</h2>
+        <div className="clusters">{r.skills.map(([g, items]) => <div key={g}><h3>{g}</h3><Tags items={items} /></div>)}</div>
+      </section>
+      <History />
+    </div>
+  </main>
 );
 
-const Points = ({ items }: { items: string[] }) => (
-  <ul className="mt-3 list-disc space-y-1.5 pl-5 text-muted-foreground marker:text-primary">
-    {items.map((p) => <li key={p}>{p}</li>)}
-  </ul>
+/* Developer view */
+const Title = ({ t }: { t: string }) => <h2><span className="tag">{t}</span></h2>;
+const SDEView = ({ r, toggle }: { r: R; toggle: ReactNode }) => (
+  <main className="wrap">
+    <div className="hero">
+      <div>
+        <div className="view">View profile as {toggle}</div>
+        <Hello r={r} />
+      </div>
+      <div className="stack" aria-hidden>
+        {[["Frontend", "React, Nuxt, TypeScript"], ["API", "FastAPI, Node"], ["Data", "PostgreSQL, SQL"]].map(([n, t]) => (
+          <div key={n}><b>{n}</b><code>{t}</code></div>
+        ))}
+      </div>
+    </div>
+    <Facts />
+    <section className="rv"><Title t="Results" /><Stats /></section>
+    <section id="projects" className="rv"><Title t="Projects" />
+      <div className="bento">
+        {r.order.map((id) => {
+          const p = projects[id];
+          return (
+            <article key={id} className="app">
+              <div className="chrome"><i /><i /><i /><span>{(p.live ?? p.code).replace("https://", "")}</span></div>
+              <div className="body">
+                <p className="when">{p.dates}</p><h3>{p.title}</h3><p>{p.outcome}</p>
+                <Points items={p.points} />
+                <Tags items={p.stack.split(", ")} />
+                <Links id={id} />
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </section>
+    <History middle={
+      <section id="skills" className="rv"><Title t="Skills" />
+      {r.skills.map(([g, items]) => <div key={g} className="row"><h3>{g}</h3><Tags items={items} /></div>)}
+    </section>
+    } />
+    <section id="contact" className="rv"><Title t="Contact" />
+      <p>I’m available immediately for full-time roles. Email is the quickest way to reach me.</p>
+      <ul className="reach">
+        <li><a href={`mailto:${profile.email}`}>{profile.email}</a></li>
+        <li><a href={`tel:+91${profile.phone}`}>{profile.phone}</a></li>
+        <li><a href={profile.linkedin} {...ext}>LinkedIn</a></li>
+        <li><a href={profile.github} {...ext}>GitHub</a></li>
+      </ul>
+      <p>Resume: <a href={roles.ml.resume} download>ML engineer</a> or <a href={roles.sde.resume} download>Software developer</a></p>
+      <p>© 2026 {profile.name}</p>
+    </section>
+  </main>
 );
 
 const Index = () => {
   const [role, setRole] = useState<Role>(() =>
     new URLSearchParams(window.location.search).get("role") === "sde" ? "sde" : "ml");
   const r = roles[role];
-  const sde = role === "sde";
+  const bar = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    document.documentElement.dataset.theme = role;
     const url = new URL(window.location.href);
     url.searchParams.set("role", role);
     window.history.replaceState(null, "", url);
+    document.documentElement.dataset.theme = role;
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      if (e.isIntersecting) e.target.classList.add("in");
+    }));
+    document.querySelectorAll(".rv").forEach((el) => io.observe(el));
+    return () => io.disconnect();
   }, [role]);
 
-  const chip = sde
-    ? "border-2 border-foreground bg-card px-2.5 py-1 text-sm font-semibold shadow-[2px_2px_0_hsl(var(--foreground))]"
-    : "rounded-full border border-border bg-card/70 px-3 py-1 text-sm";
+  useEffect(() => {
+    const onScroll = () => {
+      const max = document.documentElement.scrollHeight - innerHeight;
+      if (bar.current) bar.current.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
+    };
+    addEventListener("scroll", onScroll, { passive: true });
+    return () => removeEventListener("scroll", onScroll);
+  }, []);
+
+  const pick = (k: Role) => {
+    const doc = document as Document & { startViewTransition?: (f: () => void) => void };
+    if (doc.startViewTransition) doc.startViewTransition(() => flushSync(() => setRole(k)));
+    else setRole(k);
+  };
+
+  const toggle = (
+    <div className="switch" role="group" aria-label="Choose which profile to view">
+      {(Object.keys(roles) as Role[]).map((k) => (
+        <button key={k} onClick={() => pick(k)} aria-pressed={role === k}>{roles[k].label}</button>
+      ))}
+    </div>
+  );
 
   return (
-    <div key={role} className="swap min-h-screen">
-      <header className={`sticky top-0 z-40 bg-background/90 backdrop-blur ${sde ? "border-b-2 border-foreground" : "border-b border-border"}`}>
-        <div className="mx-auto flex h-14 max-w-5xl items-center justify-between px-6 sm:px-8">
-          <a href="#top" className="font-display text-lg font-semibold">{profile.name}</a>
-          <nav aria-label="Main" className="flex items-center gap-4 text-sm sm:gap-6">
-            <a href="#projects" className={lnk}>Projects</a>
-            <a href="#experience" className={`${lnk} hidden sm:inline`}>Experience</a>
-            <a href="#skills" className={`${lnk} hidden sm:inline`}>Skills</a>
-            <a href="#contact" className={lnk}>Contact</a>
-          </nav>
-        </div>
+    <div className={`pf ${role}`} id="top">
+      <header className="top">
+        <nav className="wrap" aria-label="Main">
+          <a href="#top"><b>{profile.name}</b></a>
+          {role === "ml" && toggle}
+          <span><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></span>
+        </nav>
+        <div ref={bar} className="bar" />
       </header>
 
-      <main id="top" className="mx-auto max-w-5xl px-6 sm:px-8">
-        <section className="relative overflow-hidden pb-16 pt-14 sm:pt-20">
-          {!sde && (
-            <div className="pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_bottom,black_55%,transparent)]">
-              <EmbeddingField />
-              <p className="absolute bottom-4 right-2 hidden font-mono text-xs text-muted-foreground sm:block">
-                embedding space: 3 clusters, 6 outliers flagged
-              </p>
-            </div>
-          )}
-          <div className={`relative z-10 ${sde ? "grid items-center gap-12 md:grid-cols-[1.2fr_1fr]" : ""}`}>
-            <div>
-              <div className="flex flex-wrap items-center gap-3">
-                <span className="text-sm text-muted-foreground">View profile as</span>
-                <div role="group" aria-label="Choose which profile to view"
-                  className={`inline-flex p-1 ${sde ? "border-2 border-foreground bg-card" : "rounded-full border border-border bg-card/70"}`}>
-                  {(Object.keys(roles) as Role[]).map((k) => (
-                    <button key={k} onClick={() => setRole(k)} aria-pressed={role === k}
-                      className={`px-4 py-1.5 text-sm font-semibold transition-colors ${sde ? "" : "rounded-full"} ${
-                        role === k ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"}`}>
-                      {roles[k].label}
-                    </button>
-                  ))}
-                </div>
-              </div>
+      {role === "ml" ? <MLView r={r} /> : <SDEView r={r} toggle={toggle} />}
 
-              <h1 className={`mt-8 font-display tracking-tight ${sde ? "text-6xl font-extrabold sm:text-8xl" : "text-6xl font-medium sm:text-8xl"}`}>
-                {profile.name}
-              </h1>
-              <p className={`mt-5 inline-block font-display text-xl sm:text-2xl ${
-                sde ? "-rotate-1 border-2 border-foreground bg-accent px-3 py-1 font-bold text-accent-foreground" : "italic text-primary"}`}>
-                {r.title}
-              </p>
-              <p className="mt-5 max-w-[60ch] text-lg leading-relaxed text-muted-foreground">{r.summary}</p>
-
-              <div className="mt-8 flex flex-wrap items-center gap-4">
-                <a href={r.resume} download
-                  className={`px-5 py-2.5 font-semibold bg-primary text-primary-foreground hover:opacity-90 ${
-                    sde ? "border-2 border-foreground shadow-[4px_4px_0_hsl(var(--foreground))]" : "rounded-lg"}`}>
-                  Download resume (PDF)
-                </a>
-                <a href={profile.github} target="_blank" rel="noopener noreferrer" className={lnk}>GitHub</a>
-                <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className={lnk}>LinkedIn</a>
-              </div>
-            </div>
-            {sde && <StackVisual />}
+      {role === "ml" && <footer id="contact">
+        <div className="wrap">
+          <h2>I’m available immediately for full-time roles.</h2>
+          <p>Email is the quickest way to reach me. {profile.phone}</p>
+          <div className="btns">
+            <a className="btn main" href={`mailto:${profile.email}`}>{profile.email}</a>
+            <a className="btn" href={`tel:+91${profile.phone}`}>Call</a>
+            <a className="btn" href={profile.linkedin} {...ext}>LinkedIn</a>
+            <a className="btn" href={profile.github} {...ext}>GitHub</a>
+            <a className="btn" href={roles.ml.resume} download>ML resume</a>
+            <a className="btn" href={roles.sde.resume} download>Developer resume</a>
           </div>
-
-          <dl className="relative z-10 mt-14 grid gap-6 border-t border-border pt-6 sm:grid-cols-3">
-            {profile.facts.map(([k, v]) => (
-              <div key={k}>
-                <dt className="text-sm text-muted-foreground">{k}</dt>
-                <dd className="mt-1 font-medium">{v}</dd>
-              </div>
-            ))}
-          </dl>
-        </section>
-
-        <Section id="results" title="Results" sde={sde}>
-          <ul className="grid gap-6 sm:grid-cols-3">
-            {results.map(([n, t]) => (
-              <li key={n} className={sde ? "win p-5" : ""}>
-                <p className={`font-display text-5xl ${sde ? "font-extrabold" : "font-medium text-primary"}`}>{n}</p>
-                <p className="mt-2 text-muted-foreground">{t}</p>
-              </li>
-            ))}
-          </ul>
-        </Section>
-
-        <Section id="projects" title="Projects" sde={sde}>
-          <div className={sde ? "grid gap-8 md:grid-cols-2" : "space-y-12"}>
-            {r.order.map((id) => {
-              const p = projects[id];
-              const links = (
-                <p className="mt-5 flex flex-wrap gap-4 text-sm font-semibold">
-                  {p.live && (sde
-                    ? <a href={p.live} target="_blank" rel="noopener noreferrer" className="border-2 border-foreground bg-primary px-3 py-1 text-primary-foreground">Live app</a>
-                    : <a href={p.live} target="_blank" rel="noopener noreferrer" className={lnk}>Live app</a>)}
-                  <a href={p.code} target="_blank" rel="noopener noreferrer"
-                    className={sde ? "border-2 border-foreground bg-card px-3 py-1" : lnk}>Source code</a>
-                </p>
-              );
-              const stack = (
-                <div className="mt-4 flex flex-wrap gap-2">
-                  {p.stack.split(", ").map((s) => <span key={s} className={`font-mono text-xs ${chip}`}>{s}</span>)}
-                </div>
-              );
-              return sde ? (
-                <article key={id} className="win flex flex-col">
-                  <div className="flex items-center gap-2 border-b-2 border-foreground bg-secondary px-3 py-2">
-                    <span className="h-2.5 w-2.5 rounded-full bg-primary" />
-                    <span className="h-2.5 w-2.5 rounded-full bg-accent" />
-                    <span className="h-2.5 w-2.5 rounded-full bg-foreground" />
-                    <span className="ml-2 truncate font-mono text-xs">{(p.live ?? p.code).replace("https://", "")}</span>
-                  </div>
-                  <div className="flex flex-1 flex-col p-5">
-                    <p className="font-mono text-xs text-muted-foreground">{p.dates}</p>
-                    <h3 className="mt-1 font-display text-xl font-bold">{p.title}</h3>
-                    <p className="mt-2 font-medium">{p.outcome}</p>
-                    <Points items={p.points} />
-                    {stack}
-                    <div className="mt-auto">{links}</div>
-                  </div>
-                </article>
-              ) : (
-                <article key={id} className="border-l-2 border-primary/60 pl-6">
-                  <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <h3 className="font-display text-2xl font-medium">{p.title}</h3>
-                    <p className="font-mono text-sm text-muted-foreground">{p.dates}</p>
-                  </div>
-                  <p className="mt-2 font-display text-lg italic">{p.outcome}</p>
-                  <Points items={p.points} />
-                  {stack}
-                  {links}
-                </article>
-              );
-            })}
-          </div>
-        </Section>
-
-        <Section id="experience" title="Experience" sde={sde}>
-          <div className="divide-y divide-border">
-            {experience.map((e) => (
-              <Row key={e.role} meta={e.dates}>
-                <h3 className="font-display text-xl font-semibold">{e.role}</h3>
-                <p className="text-muted-foreground">{e.org}</p>
-                <Points items={e.points} />
-              </Row>
-            ))}
-          </div>
-        </Section>
-
-        <Section id="skills" title="Skills" sde={sde}>
-          <div className="divide-y divide-border">
-            {r.skills.map(([group, items]) => (
-              <Row key={group} meta={group}>
-                <ul className="flex flex-wrap gap-2">
-                  {items.map((s) => <li key={s} className={chip}>{s}</li>)}
-                </ul>
-              </Row>
-            ))}
-          </div>
-        </Section>
-
-        <Section id="education" title="Education" sde={sde}>
-          <div className="divide-y divide-border">
-            {education.map((e) => (
-              <Row key={e.name} meta={e.dates}>
-                <h3 className="font-display text-lg font-semibold">{e.name}</h3>
-                <p className="text-muted-foreground">{e.where}, {e.note}</p>
-              </Row>
-            ))}
-          </div>
-        </Section>
-
-        <Section id="contact" title="Contact" sde={sde}>
-          <p className="max-w-[60ch] text-lg text-muted-foreground">
-            I'm available immediately for full-time roles. Email is the quickest way to reach me.
-          </p>
-          <ul className="mt-6 space-y-2 font-medium">
-            <li><a href={`mailto:${profile.email}`} className={lnk}>{profile.email}</a></li>
-            <li><a href={`tel:+91${profile.phone}`} className={lnk}>{profile.phone}</a></li>
-            <li><a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className={lnk}>LinkedIn</a></li>
-            <li><a href={profile.github} target="_blank" rel="noopener noreferrer" className={lnk}>GitHub</a></li>
-          </ul>
-          <p className="mt-6 text-sm text-muted-foreground">
-            Resume: <a href={roles.ml.resume} download className={lnk}>ML engineer</a>
-            {" or "}
-            <a href={roles.sde.resume} download className={lnk}>Software developer</a>
-          </p>
-        </Section>
-      </main>
-
-      <footer className="border-t border-border py-8">
-        <p className="mx-auto max-w-5xl px-6 text-sm text-muted-foreground sm:px-8">© 2026 {profile.name}</p>
-      </footer>
+          <p style={{ marginTop: "2rem" }}>© 2026 {profile.name}</p>
+        </div>
+      </footer>}
     </div>
   );
 };

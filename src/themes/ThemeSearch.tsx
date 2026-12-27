@@ -19,7 +19,7 @@ export default function ThemeSearch({ t }: { t: ReturnType<typeof useTheme> }) {
         <button onClick={() => t.search(q)} disabled={t.busy}>{t.busy ? "Designing…" : "Transform"}</button>
       </div>
       <div className="ts-chips">
-        {["original", "anime", "gaming", "football", "aerospace", "healthcare", "cybersecurity", "futuristic", "professional", "creative"].map((k) => (
+        {["original", "anime", "gaming", "football", "aerospace", "healthcare", "cybersecurity", "futuristic", "cinematic", "minimalistic", "professional", "creative"].map((k) => (
           <button key={k} aria-pressed={t.choice.id === k || (k === "anime" && genres.some(([g]) => g === t.choice.id))} onClick={() => t.apply(k)}>{presets[k]?.name ?? "Original"}</button>
         ))}
         {t.back && <button onClick={t.back}>Previous theme</button>}

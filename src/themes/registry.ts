@@ -23,6 +23,8 @@ export const presets: Record<string, Theme> = {
   healthcare: { name: "Healthcare", bg: "#f2fbfa", card: "#ffffff", ink: "#0f3d3e", accent: "#0f766e", accent2: "#14b8a6", font: "sans", radius: 20, layout: "grid", motion: "calm", decor: "none" },
   cybersecurity: { name: "Cybersecurity", bg: "#06262a", card: "#0a353a", ink: "#d8fff1", accent: "#2fffb3", accent2: "#ff5470", font: "mono", radius: 6, layout: "grid", motion: "cinematic", decor: "none" },
   futuristic: { name: "Futuristic", bg: "#f7f9fc", card: "#ffffff", ink: "#0d2340", accent: "#0e7490", accent2: "#1d6fd6", font: "display", radius: 24, layout: "grid", motion: "playful", decor: "none" },
+  cinematic: { name: "Cinematic", bg: "#12333c", card: "#1b4650", ink: "#fdf1dc", accent: "#f4a95a", accent2: "#ff5a4f", font: "serif", radius: 4, layout: "list", motion: "cinematic", decor: "none" },
+  minimalistic: { name: "Minimalistic", bg: "#ffffff", card: "#ffffff", ink: "#111111", accent: "#111111", accent2: "#555555", font: "sans", radius: 2, layout: "list", motion: "calm", decor: "none" },
   professional: { name: "Professional", bg: "#ffffff", card: "#f7f8fa", ink: "#14202e", accent: "#1f5fbf", accent2: "#5a6b80", font: "sans", radius: 8, layout: "grid", motion: "calm", decor: "none" },
   creative: { name: "Creative", bg: "#ffdd33", card: "#ffffff", ink: "#161616", accent: "#e0301e", accent2: "#1b3bd6", font: "display", radius: 0, layout: "stagger", motion: "playful", decor: "grid" },
 };

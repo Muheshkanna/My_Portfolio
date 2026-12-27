@@ -1,0 +1,22 @@
+.pf .ci{background:#12333c;color:#fdf1dc;overflow-x:clip}
+.pf .ci h1,.pf .ci h2,.pf .ci h3{font-family:'Shippori Mincho',Georgia,serif}
+.ci h2{text-align:center;color:#f4a95a}
+.ci-frame{position:relative;overflow:hidden;margin-top:1.5rem;padding:clamp(4rem,9vw,7rem) clamp(1.2rem,6vw,5rem);background:radial-gradient(90% 120% at 80% 10%,#f4a95a99,transparent 60%),linear-gradient(#1d5560,#0f2c34)}
+.ci-frame>div{position:relative;max-width:46rem;animation:ci-focus 2s ease-out}
+@keyframes ci-focus{from{filter:blur(14px);scale:1.15;opacity:.2}}
+.ci-open:before,.ci-open:after{content:'';position:absolute;left:0;right:0;height:3rem;background:#061518;animation:ci-bars 1.6s ease-in-out;z-index:1;pointer-events:none}
+.ci-open:before{top:0}.ci-open:after{bottom:0}@keyframes ci-bars{from{height:50%}}
+.ci .x-card{background:#1b4650;border-top:1px solid #f4a95a88;border-bottom:1px solid #f4a95a88}
+.ci .x-card:hover{scale:1.03;box-shadow:0 30px 60px #0007;background:#22525d}
+.ci .x-tags li:hover{background:#f4a95a;color:#12333c}
+.ci .sm-links a:hover{background:#f4a95a;color:#12333c;letter-spacing:.14em}
+.ci-scene{margin-bottom:5rem;animation:ci-zoom linear both;animation-timeline:view();animation-range:entry 0% cover 35%}
+@keyframes ci-zoom{from{transform:scale(.82)}}
+.ci-title{text-align:center;font:600 2rem 'Shippori Mincho',serif;padding:1rem;border-block:2rem solid #061518;margin-bottom:1rem}
+.ci-monitor{border:14px solid #061518;border-radius:8px;margin-top:1rem}
+.ci-monitor .x-in{animation:ci-cut .7s}@keyframes ci-cut{0%{filter:brightness(4)}}
+.ci-timeline{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:1rem;padding:1.4rem 4px 4px;background:#061518}
+.ci-timeline button{min-width:0;overflow-wrap:anywhere;text-align:left;padding:.8rem .5rem;font-weight:700;background:repeating-linear-gradient(90deg,#2a6b77 0 22px,#235a65 22px 44px);transition:.25s}
+.ci-timeline small{display:block;opacity:.8}.ci-timeline button:hover{translate:0 -8px}.ci-timeline [aria-pressed=true]{background:#f4a95a;color:#12333c}
+.ci-head{position:absolute;top:0;bottom:0;width:3px;background:#ff5a4f;transition:left .6s cubic-bezier(.6,0,.2,1);pointer-events:none;z-index:1}
+.ci-head:before{content:'';position:absolute;left:-7px;border:8px solid transparent;border-top-color:#ff5a4f}

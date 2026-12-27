@@ -1,0 +1,19 @@
+.pf .pr{background:#fff;color:#14202e}
+.pr h1{font-size:clamp(2.2rem,5vw,3.4rem)!important}.pr h2{font-size:1.5rem!important}
+.pr dl{display:flex;flex-wrap:wrap;gap:1.5rem;margin-top:2rem}.pr dt{color:#5a6b80;font-size:.9rem}
+.pr table{width:100%;border-collapse:collapse}.pr th,.pr td{text-align:left;vertical-align:top;padding:.7rem;border-bottom:1px solid #d9dee6}.pr tr{transition:.2s}.pr tr:hover{background:#eef4fc}
+.pr .sm-links a{border-width:1px;border-radius:6px;color:#1f5fbf}.pr .sm-links a:hover{background:#1f5fbf;color:#fff}
+.pf .pr-paper{max-width:58rem;margin:auto;font-family:Georgia,'Times New Roman',serif}
+.pr-paper h1,.pr-paper h2,.pr-paper h3{font-family:Georgia,serif!important}
+.pr-paper header{text-align:center;padding-top:3rem}.pr-paper header .sm-links{justify-content:center}
+.pr-abstract{margin:2rem auto 0;max-width:44rem;padding:1.2rem 0;border-block:1px solid #14202e}
+.pr-paper{counter-reset:sec}.pr-paper section h2{counter-increment:sec}.pr-paper section h2:before{content:counter(sec) ". "}
+.pr-paper article{display:grid;gap:1rem;padding:1.8rem 0;border-bottom:1px solid #d9dee6}
+.pr-paper aside{font-size:.9rem;color:#5a6b80;border-left:2px solid transparent;padding-left:.8rem;transition:.3s}.pr-paper article:hover aside{border-color:#1f5fbf;color:#14202e}
+.pr-paper h3{background:linear-gradient(#fde68a,#fde68a) left/0 100% no-repeat;transition:background-size .5s;display:inline}.pr-paper article:hover h3{background-size:100% 100%}
+.pr-docs{display:grid;gap:2rem}
+.pr-docs nav{display:flex;flex-wrap:wrap;gap:.3rem .8rem;padding-top:1.5rem;align-content:start}.pr-docs nav a{padding:.2rem .6rem;border-left:2px solid #d9dee6;transition:.2s}.pr-docs nav a:hover{border-color:#1f5fbf;background:#eef4fc}
+.pr-docs header{padding-top:2rem}.pr-docs article{padding:1.5rem 0;border-bottom:1px solid #d9dee6;scroll-margin-top:5rem}
+.pr-note{background:#eef4fc;border-left:4px solid #1f5fbf;padding:.8rem 1rem;margin:.6rem 0}
+.pr pre{background:#f4f6f9;border:1px solid #d9dee6;border-radius:8px;padding:.8rem;white-space:pre-wrap;font-size:.9rem}
+@media(min-width:900px){.pr-paper article{grid-template-columns:13rem 1fr}.pr-docs{grid-template-columns:14rem minmax(0,1fr)}.pr-docs nav{position:sticky;top:5rem;flex-direction:column;flex-wrap:nowrap;align-self:start}.pr-docs nav .sub{margin-left:1rem;font-size:.9rem}}

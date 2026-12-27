@@ -1,0 +1,15 @@
+.pf .mn{background:#fff;color:#111;max-width:70rem;margin:auto}
+.pf .mn h1,.pf .mn h2,.pf .mn h3{font-family:'Instrument Sans',system-ui,sans-serif;font-weight:600}
+.mn h1{letter-spacing:-.04em}.mn h2{font-size:1.1rem;color:#666;border-bottom:1px solid #ddd;padding-bottom:.6rem}
+.mn-top{padding-top:6rem;max-width:40rem;animation:mn-fade 1.2s}@keyframes mn-fade{from{opacity:.1}}
+.mn .x-card{padding:1.2rem 0;border-top:1px solid #ddd}.mn .x-card:hover{border-color:#111}
+.mn .x-tags li{border:0;padding:0;margin-right:.6rem;color:#555}.mn .x-tags li:hover{color:#111;text-decoration:underline;text-underline-offset:5px}
+.mn .sm-links a{border:0;padding:0;margin-right:.8rem;background:linear-gradient(#111,#111) left bottom/0 1px no-repeat}.mn .sm-links a:hover{background-size:100% 1px}
+.mn .x-in{animation:mn-fade .7s}
+.mn-row button{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem;width:100%;text-align:left;padding:1.4rem 0;border-bottom:1px solid #ddd;font-size:clamp(1.3rem,3vw,2.1rem);transition:.4s}
+.mn-row small{font-size:.95rem;color:#666}.mn-row button:hover{padding-left:1.5rem;border-color:#111}
+.pf .mn-cmd{background:#f7f7f5;font-family:ui-monospace,Consolas,monospace}
+.mn-split{display:grid;gap:2rem;align-items:start}
+.mn-list{display:grid}.mn-list button{display:flex;justify-content:space-between;padding:.8rem 1rem;text-align:left;border-radius:6px;transition:background .2s}
+.mn-list button:hover{background:#ececea}.mn-list [aria-pressed=true],.mn-list [aria-pressed=true]:hover{background:#111;color:#fff}
+@media(min-width:900px){.mn-split{grid-template-columns:16rem 1fr}}

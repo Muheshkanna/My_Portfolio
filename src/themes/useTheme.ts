@@ -50,6 +50,8 @@ export const useTheme = () => {
     if (/health|medical|hospital|clinic/i.test(prompt)) return apply(fromId("healthcare")!);
     if (/cyber ?secur|security|hack/i.test(prompt)) return apply(fromId("cybersecurity")!);
     if (/futur|holograph/i.test(prompt)) return apply(fromId("futuristic")!);
+    if (/cinema|\bfilm|movie/i.test(prompt)) return apply(fromId("cinematic")!);
+    if (/minimalis/i.test(prompt)) return apply(fromId("minimalistic")!);
     setBusy(true);
     try {
       const res = await fetch("/api/theme", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ prompt }) });

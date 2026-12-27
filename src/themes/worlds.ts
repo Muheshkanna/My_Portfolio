@@ -11,6 +11,10 @@ export const worlds: Record<string, Record<Role, ComponentType>> = {
   healthcare: { ml: lazy(() => import("./healthcare/ML")), sde: lazy(() => import("./healthcare/Dev")) },
   cybersecurity: { ml: lazy(() => import("./cyber/ML")), sde: lazy(() => import("./cyber/Dev")) },
   futuristic: { ml: lazy(() => import("./future/ML")), sde: lazy(() => import("./future/Dev")) },
+  cinematic: { ml: lazy(() => import("./cinematic/ML")), sde: lazy(() => import("./cinematic/Dev")) },
+  minimalistic: { ml: lazy(() => import("./minimal/ML")), sde: lazy(() => import("./minimal/Dev")) },
+  professional: { ml: lazy(() => import("./professional/ML")), sde: lazy(() => import("./professional/Dev")) },
+  creative: { ml: lazy(() => import("./creative/ML")), sde: lazy(() => import("./creative/Dev")) },
   shonen: { ml: lazy(() => import("./anime/shonen/ML")), sde: lazy(() => import("./anime/shonen/Dev")) },
   anime: { ml: lazy(() => import("./anime/samurai/ML")), sde: lazy(() => import("./anime/samurai/Dev")) },
 };

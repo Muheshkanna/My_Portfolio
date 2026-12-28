@@ -10,7 +10,7 @@ import { worlds } from "@/themes/worlds";
 const flows: Record<string, string[]> = {
   anchor: ["Data integrity", "Model integrity", "Provenance", "Distribution shift"],
   argos: ["Institutions keep raw records", "Federated learning", "Real-time insights"],
-  stock: ["Authentication", "ML price predictions", "AI insights", "Dashboards"],
+  stock: ["Sign-in", "Market lists", "Paper trading", "Charts"],
   mathquest: ["AST answer verification", "Bayesian Knowledge Tracing", "Gemini AI"],
 };
 type R = (typeof roles)[Role];
@@ -124,8 +124,10 @@ const Net = () => {
 
 /* Recruiter shortcut: pick a skill, see where it was used */
 const Proof = ({ r }: { r: R }) => {
-  const all = r.order.flatMap((id) => projects[id].stack.split(", "));
-  const skills = [...new Set(all)].sort((a, b) => all.filter((x) => x === b).length - all.filter((x) => x === a).length).slice(0, 12);
+  const norm = (x: string) => x.replace(/ \d+$/, "");
+  const stack = (id: keyof typeof projects) => projects[id].stack.split(", ").map(norm);
+  const all = r.order.flatMap(stack);
+  const skills = [...new Set(all)].sort((a, b) => all.filter((x) => x === b).length - all.filter((x) => x === a).length);
   const [pickd, setPick] = useState(skills[0]);
   const skill = skills.includes(pickd) ? pickd : skills[0];
   return (
@@ -135,10 +137,10 @@ const Proof = ({ r }: { r: R }) => {
       <div className="picks">{skills.map((k) => <button key={k} aria-pressed={k === skill} onClick={() => setPick(k)}>{k}</button>)}</div>
       <div className="hits">
         {r.order.map((id) => {
-          const p = projects[id], on = p.stack.split(", ").includes(skill);
+          const p = projects[id], on = stack(id).includes(skill);
           return (
             <a key={id} className={on ? "on" : ""} href={p.live ?? p.code} {...ext}>
-              <b>{p.title}</b><span>{on ? p.outcome : `${skill} isn’t listed here`}</span>
+              <b>{p.title}</b><span>{on ? p.outcome : `${skill} not found in this repo`}</span>
             </a>
           );
         })}

@@ -52,10 +52,10 @@ export const roles: Record<Role, {
 };
 
 export const results = [
-  ["191", "automated tests passing in MathQuest"],
-  ["4", "integrity checks in ANCHOR: data, model, provenance and distribution shift"],
-  ["15%", "model accuracy improvement through hyperparameter optimization"],
-  ["20%", "better decision-making from dashboards I designed"],
+  ["191", "Automated tests passing in MathQuest"],
+  ["4", "Integrity checks in ANCHOR: data, model, provenance and distribution shift"],
+  ["15%", "Model accuracy improvement through hyperparameter optimization"],
+  ["20%", "Better decision-making from dashboards I designed"],
 ];
 
 export const projects: Record<string, {

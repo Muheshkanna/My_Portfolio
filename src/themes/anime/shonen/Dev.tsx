@@ -15,7 +15,6 @@ export default function ShonenDev() {
     <main className="sh arena">
       <div className="versus">
         <div className="red"><h1>{profile.name}</h1><h3 className="shout">{r.title}</h3><Me role="sde" /></div>
-        <b aria-hidden>VS</b>
         <div className="blue"><p>{r.summary}</p>
           <dl>{profile.facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
         </div>

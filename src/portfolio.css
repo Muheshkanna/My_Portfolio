@@ -135,7 +135,7 @@
 .pf.ml .aurora .btn{border-color:#fff}
 .pf.ml .aurora .btn.main{background:#fff;color:#1b1f24}
 .pf .net{width:100%;height:auto;font:600 15px 'Instrument Sans',sans-serif;fill:#fff}
-.pf .net line{stroke:#ffffff40;stroke-width:1.3;stroke-dasharray:5 9;animation:feed 1.4s linear infinite;transition:stroke .3s}
+.pf .net line{stroke:#ffffff73;stroke-width:1.5;stroke-dasharray:5 9;animation:feed 1.4s linear infinite;transition:stroke .3s}
 .pf .net line.hot{stroke:#ffc531;stroke-width:2.5}
 .pf .net line.warm{stroke:#ffffffa0}
 @keyframes feed{to{stroke-dashoffset:-28}}
@@ -179,3 +179,5 @@
 .pf.ml footer .btn.main{background:#ffc531;border-color:#ffc531;color:#1b1f24}
 @media(min-width:900px){.pf .orbs,.pf .clusters{grid-template-columns:repeat(3,1fr)}.pf .panel{grid-template-columns:1.7fr 1fr}.pf .panel:nth-of-type(even){grid-template-columns:1fr 1.7fr}.pf .panel:nth-of-type(even) .chain{order:-1}.pf.ml .line{grid-template-columns:1fr 1fr}}
 @media(prefers-reduced-motion:reduce){.pf *,.pf *:before,.pf *:after{animation:none!important;transition:none!important}}
+
+.pf .net g:focus-visible circle{fill:#ffc531;stroke:#fff;stroke-width:3}

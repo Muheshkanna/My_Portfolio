@@ -100,19 +100,21 @@ const focus = ["Computer vision", "Federated learning", "Secure ML"];
 const ys = (n: number) => Array.from({ length: n }, (_, i) => 40 + (i * 320) / (n - 1));
 const Net = () => {
   const [on, setOn] = useState<number | null>(null);
+  const [out, setOut] = useState<number | null>(null);
+  const clear = () => { setOn(null); setOut(null); };
   const a = ys(4), h = ys(5), o = ys(3);
   return (
     <svg className="net" viewBox="0 0 520 400" role="img" aria-label={`${tools.join(", ")} feeding into ${focus.join(", ")}`}>
-      {a.map((y, i) => h.map((z, j) => <line key={`a${i}${j}`} className={on === i ? "hot" : ""} x1={130} y1={y} x2={260} y2={z} />))}
-      {h.map((z, j) => o.map((y, k) => <line key={`b${j}${k}`} className={on !== null ? "warm" : ""} x1={260} y1={z} x2={370} y2={y} />))}
+      {a.map((y, i) => h.map((z, j) => <line key={`a${i}${j}`} className={on === i ? "hot" : out !== null ? "warm" : ""} x1={130} y1={y} x2={260} y2={z} />))}
+      {h.map((z, j) => o.map((y, k) => <line key={`b${j}${k}`} className={out === k ? "hot" : on !== null ? "warm" : ""} x1={260} y1={z} x2={370} y2={y} />))}
       {a.map((y, i) => (
-        <g key={i} onPointerEnter={() => setOn(i)} onPointerLeave={() => setOn(null)}>
+        <g key={i} tabIndex={0} onPointerEnter={() => setOn(i)} onPointerLeave={clear} onFocus={() => setOn(i)} onBlur={clear}>
           <circle cx={130} cy={y} r={13} /><text x={108} y={y + 5} textAnchor="end">{tools[i]}</text>
         </g>
       ))}
       {h.map((y) => <circle key={y} cx={260} cy={y} r={10} />)}
       {o.map((y, i) => (
-        <g key={y}><circle cx={370} cy={y} r={13} />
+        <g key={y} tabIndex={0} onPointerEnter={() => setOut(i)} onPointerLeave={clear} onFocus={() => setOut(i)} onBlur={clear}><circle cx={370} cy={y} r={13} />
           {focus[i].split(" ").map((w, j) => <text key={w} x={392} y={y + j * 17 - 3}>{w}</text>)}
         </g>
       ))}

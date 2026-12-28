@@ -52,8 +52,9 @@ export const roles: Record<Role, {
 };
 
 export const results = [
+  ["191", "automated tests passing in MathQuest"],
+  ["4", "integrity checks in ANCHOR: data, model, provenance and distribution shift"],
   ["15%", "model accuracy improvement through hyperparameter optimization"],
-  ["100+", "predictions served daily by a live finance platform"],
   ["20%", "better decision-making from dashboards I designed"],
 ];
 
@@ -68,7 +69,7 @@ export const projects: Record<string, {
       "Built an offline pipeline in four parts (data checks, model checks, provenance and distribution shift) to catch poisoned data and backdoored models.",
       "Added an audit log signed with SHA-256 and Ed25519, so any edit to it shows up.",
     ],
-    stack: "Python, PyTorch, ONNX Runtime, OpenCLIP, FAISS, scikit-learn",
+    stack: "Python, PyTorch, TorchVision, ONNX Runtime, OpenCLIP, FAISS, scikit-learn, NumPy, SciPy, pandas, OpenCV, SQLite, Streamlit, FastAPI, Uvicorn, Docker",
     code: "https://github.com/Muheshkanna/ANCHOR",
   },
   argos: {
@@ -79,17 +80,18 @@ export const projects: Record<string, {
       "Built a federated learning setup so several institutions can analyse medical data securely.",
       "Designed the whole app, including the live results screen.",
     ],
-    stack: "PyTorch, Flower, FastAPI, Uvicorn, PySyncObj, React, Docker",
+    stack: "Python, PyTorch, TorchVision, Flower, Opacus, Hugging Face Transformers, SHAP, Grad-CAM, NumPy, pandas, FastAPI, Uvicorn, WebSockets, PySyncObj, React 18, Vite, Recharts, Leaflet, C#, ASP.NET Core, SQLite, Docker",
     code: "https://github.com/Muheshkanna/Argos--Federated-Clinical-Intelligence",
   },
   stock: {
-    title: "AI-powered stock price predictor",
+    title: "Insight-AI",
     dates: "Apr – May 2026",
-    outcome: "A live stock dashboard where you sign in and see price predictions.",
+    outcome: "A live stock dashboard with portfolio, sign-in, market lists, paper trading and prediction charts.",
     points: [
-      "Shipped a finance app with login, ML price predictions, AI summaries and dashboards. It handles 100+ predictions a day.",
+      "Built sign-in, portfolio, stocks' forecast, trade history and charts with React, Express and PostgreSQL.", 
+      "The forecasts shows simulated values, not trained ones."
     ],
-    stack: "React 18, Node.js, Express.js, PostgreSQL, Tailwind CSS, Recharts, TradingView Lightweight Charts",
+    stack: "React 18, TypeScript, Vite, Node.js, Express.js, REST APIs, PostgreSQL, Prisma, Tailwind CSS, Recharts, TradingView Lightweight Charts, Docker",
     live: "https://insight-ai-stocks.vercel.app/",
     code: "https://github.com/Muheshkanna/AI-Powered-Stock-Price-Predictor",
   },
@@ -100,7 +102,7 @@ export const projects: Record<string, {
     points: [
       "Answers are checked by parsing the maths (AST), Bayesian Knowledge Tracing tracks what each player knows, and Gemini powers the AI features.",
     ],
-    stack: "Nuxt 3, Vue 3, TypeScript, Python, FastAPI, Gemini API, Vercel",
+    stack: "Nuxt 3, Vue 3, TypeScript, Python, FastAPI, Pydantic, Pinia, GSAP, Gemini API, Vitest, pytest, Vercel",
     live: "https://potterhead-math-quest.vercel.app/",
     code: "https://github.com/Muheshkanna/QUEST",
   },

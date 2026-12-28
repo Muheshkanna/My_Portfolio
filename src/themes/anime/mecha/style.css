@@ -21,22 +21,28 @@
 .mk .sm-links a{border:2px solid var(--c);padding:.55rem 1.1rem;font-weight:700;background:linear-gradient(var(--c),var(--c)) left/0 100% no-repeat;transition:background-size .3s steps(6),color .3s}
 .mk .sm-links a:hover{background-size:100% 100%;color:#0b1526}
 .mk-spec{animation:mk-load .45s steps(8) both}@keyframes mk-load{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
-.mk-link,.mk-bay{display:grid;gap:2rem;margin-top:1.5rem;align-items:start}
+.mk-link{display:grid;gap:2rem;margin-top:1.5rem;align-items:start}
 .mk-spine{display:grid;gap:1.6rem}
 .mk-spine button{position:relative;border:2px solid var(--c);border-radius:99px;padding:1rem;font-weight:700;background:#14213a;transition:.25s}
 .mk-spine button+button:before{content:'';position:absolute;left:50%;bottom:100%;height:1.6rem;border-left:3px dashed var(--c)}
 .mk-spine button:hover{translate:12px 0;box-shadow:0 0 24px var(--c)}
-.mk-spine button[aria-pressed=true],.mk-robot button[aria-pressed=true]{background:#ffd166;color:#0b1526}
+.mk-spine button[aria-pressed=true]{background:#ffd166;color:#0b1526}
 .mk-bus{display:grid;gap:.5rem;padding:1.2rem 0;border-bottom:2px solid #48e5ff44}
 .mk-gate{text-align:center;max-width:52rem;margin:auto;padding-top:3rem}.mk-gate .sm-links{justify-content:center}
 .pf .mk-hangar{--c:#ffd166;background:#263047 repeating-linear-gradient(45deg,transparent 0 40px,#0000001f 40px 80px)}
-.mk-robot{display:grid;grid-template-columns:repeat(6,1fr);gap:.6rem;max-width:30rem;width:100%;justify-self:center}
-.mk-robot button{background:#56678c;border:3px solid #c9d6f2;font-weight:700;padding:.8rem .3rem;min-height:5rem;transition:.4s cubic-bezier(.3,1.7,.4,1);animation:mk-dock .8s cubic-bezier(.3,1.4,.5,1) both}
-.mk-robot .head{grid-area:1/2/2/6;justify-self:center;width:65%;border-radius:40px 40px 8px 8px;--y:-80px}
-.mk-robot .torso{grid-area:3/2/5/6;min-height:11rem;--x:-120px}
-.mk-robot .arms{grid-area:2/1/3/7;--x:120px}
-.mk-robot .legs{grid-area:5/2/6/6;min-height:9rem;clip-path:polygon(0 0,100% 0,100% 100%,62% 100%,55% 35%,45% 35%,38% 100%,0 100%);--y:80px}
-@keyframes mk-dock{from{translate:var(--x,0) var(--y,0);opacity:0}}
-.mk-robot button:hover{scale:1.08;border-color:#ffd166}
-@media(min-width:900px){.mk-cockpit{grid-template-columns:1.4fr 1fr}.mk-link{grid-template-columns:14rem 1fr}.mk-bay{grid-template-columns:1fr 1.2fr}.mk-bus{grid-template-columns:14rem 1fr}}
+.mk-doors{display:grid;gap:1rem;margin-top:1.5rem}
+.mk-doors button{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;align-items:center;gap:1rem;min-height:15rem;padding:1.2rem;border:3px solid #c9d6f2;background:radial-gradient(circle at 50% 110%,#ffd16655,#14213a 70%);transition:box-shadow .3s,translate .3s}
+.mk-doors span{position:relative;font-weight:800}
+.mk-num,.mk-state{font-family:ui-monospace,monospace;color:#ffd166}
+.mk-name{font-size:1.5rem;text-transform:uppercase}
+.mk-doors i{position:absolute;top:0;bottom:0;width:50%;background:repeating-linear-gradient(135deg,#43547a 0 18px,#384767 18px 36px);border:2px solid #8fa3cc;transition:translate .6s cubic-bezier(.7,0,.2,1);pointer-events:none}
+.mk-doors i:nth-of-type(1){left:0}.mk-doors i:nth-of-type(2){right:0}
+.mk-doors span{z-index:1;background:#14213ae6;padding:.2rem .7rem}
+.mk-doors button:hover{translate:0 -6px;box-shadow:0 0 0 3px #ffd166,0 18px 36px #0008}
+.mk-doors button:hover i:nth-of-type(1),.mk-doors button:focus-visible i:nth-of-type(1){translate:-28% 0}
+.mk-doors button:hover i:nth-of-type(2),.mk-doors button:focus-visible i:nth-of-type(2){translate:28% 0}
+.mk-doors [aria-pressed=true]{border-color:#ffd166}
+.mk-doors [aria-pressed=true] i:nth-of-type(1){translate:-101% 0}.mk-doors [aria-pressed=true] i:nth-of-type(2){translate:101% 0}
+.mk-runway{margin-top:1.5rem;border-top:14px solid transparent;border-image:repeating-linear-gradient(135deg,#ffd166 0 20px,#14213a 20px 40px) 14}
+@media(min-width:900px){.mk-cockpit{grid-template-columns:1.4fr 1fr}.mk-link{grid-template-columns:14rem 1fr}.mk-doors{grid-template-columns:repeat(4,1fr)}.mk-bus{grid-template-columns:14rem 1fr}}
 @media(prefers-reduced-motion:reduce){.mk *{animation:none!important;transition:none!important}}

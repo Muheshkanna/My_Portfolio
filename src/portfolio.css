@@ -181,3 +181,5 @@
 @media(prefers-reduced-motion:reduce){.pf *,.pf *:before,.pf *:after{animation:none!important;transition:none!important}}
 
 .pf .net g:focus-visible circle{fill:#ffc531;stroke:#fff;stroke-width:3}
+
+@media(min-width:900px){.pf .orbs,.pf .stats,.pf.sde .stats{grid-template-columns:repeat(4,1fr)}.pf .orbs li>div{width:min(13rem,100%)}.pf.sde .stats li{padding:1.3rem}}

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { animeGenres } from "./worlds";
-import { presets, safe, exactPreset, closestPreset, type Theme } from "./registry";
+import { presets, safe, closestPreset, type Theme } from "./registry";
 
 export type Choice = { id: string; theme: Theme | null };
 const original: Choice = { id: "original", theme: null };
@@ -10,6 +10,19 @@ const parse = (json: string | null): Choice | null => {
   try { const t = safe(JSON.parse(json ?? "")); return t ? { id: "custom", theme: t } : null; } catch { return null; }
 };
 const read = (k: string) => { try { return localStorage.getItem(k); } catch { return null; } };
+
+/* "shounen theme", "shonen style" and "shonen" all mean the same thing */
+const filler = /\b(theme|themed|style|styled|mode|design|look|vibe|version|type|anime(?=\s+\S)|portfolio|please|show|me|give|a|an|the|in|make|it|into|i|want|switch|to)\b/g;
+const aliases: Record<string, string> = {
+  shounen: "shonen", "shōnen": "shonen", samurai: "anime", "soft countryside": "countryside", "soft country side": "countryside",
+  "cyber security": "cybersecurity", minimal: "minimalistic", minimalist: "minimalistic", game: "gaming", games: "gaming",
+  soccer: "football", "foot ball": "football", space: "aerospace", "aero space": "aerospace", health: "healthcare", medical: "healthcare",
+  cinema: "cinematic", futurism: "futuristic", creativity: "creative",
+};
+const themeName = (q: string) => {
+  const n = q.toLowerCase().replace(filler, " ").replace(/[^\p{L} ]/gu, " ").replace(/\s+/g, " ").trim();
+  return aliases[n] ?? n;
+};
 
 export const useTheme = () => {
   const [choice, setChoice] = useState<Choice>(() => {
@@ -35,7 +48,7 @@ export const useTheme = () => {
   const search = async (prompt: string) => {
     if (!prompt.trim() || busy) return;
     setNote("");
-    const exact = fromId(exactPreset(prompt)) ?? (prompt.trim().toLowerCase() === "original" ? original : null);
+    const exact = fromId(themeName(prompt));
     if (exact) return apply(exact);
     const genre = animeGenres.find(([, re]) => re.test(prompt));
     if (/anime|samurai/i.test(prompt) || genre) {

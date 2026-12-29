@@ -122,33 +122,6 @@ const Net = () => {
   );
 };
 
-/* Recruiter shortcut: pick a skill, see where it was used */
-const Proof = ({ r }: { r: R }) => {
-  const norm = (x: string) => x.replace(/ \d+$/, "");
-  const stack = (id: keyof typeof projects) => projects[id].stack.split(", ").map(norm);
-  const all = r.order.flatMap(stack);
-  const skills = [...new Set(all)].sort((a, b) => all.filter((x) => x === b).length - all.filter((x) => x === a).length);
-  const [pickd, setPick] = useState(skills[0]);
-  const skill = skills.includes(pickd) ? pickd : skills[0];
-  return (
-    <section className="proof">
-      <h2>Find projects by skill</h2>
-      <p>Choose a tool to see where I used it.</p>
-      <div className="picks">{skills.map((k) => <button key={k} aria-pressed={k === skill} onClick={() => setPick(k)}>{k}</button>)}</div>
-      <div className="hits">
-        {r.order.map((id) => {
-          const p = projects[id], on = stack(id).includes(skill);
-          return (
-            <a key={id} className={on ? "on" : ""} href={p.live ?? p.code} {...ext}>
-              <b>{p.title}</b><span>{on ? p.outcome : `${skill} not found in this repo`}</span>
-            </a>
-          );
-        })}
-      </div>
-    </section>
-  );
-};
-
 const spot = (e: React.PointerEvent<HTMLElement>) => {
   const b = e.currentTarget.getBoundingClientRect();
   e.currentTarget.style.setProperty("--x", `${e.clientX - b.left}px`);
@@ -179,7 +152,6 @@ const MLView = ({ r }: { r: R }) => (
     <div className="wrap">
       <ul className="orbs">{results.map(([n, t]) => <li key={n}><div><Count value={n} /></div><p>{t}</p></li>)}</ul>
       <Facts />
-      <Proof r={r} />
       <section id="projects"><h2>Projects</h2>
         {r.order.map((id) => {
           const p = projects[id];
@@ -319,7 +291,7 @@ const Index = () => {
         <div ref={bar} className="bar" />
       </header>
 
-      <ThemeSearch t={t} />
+      <ThemeSearch t={t} onRole={pick} />
       {World ? <Suspense fallback={<p className="wrap">Loading the theme…</p>}><World /></Suspense> : theme ? <ThemedView role={role} theme={theme} /> : role === "ml" ? <MLView r={r} /> : <SDEView r={r} toggle={toggle} />}
 
       {!theme && role === "ml" && <footer id="contact">
